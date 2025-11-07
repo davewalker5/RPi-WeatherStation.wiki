@@ -4,7 +4,7 @@ The Raspberry Pi 1B lacks WiFi capability so in the absence of a USB WiFi dongle
 
 > WINGONEER<sup>®</sup> CP2104 Serial Converter USB 2.0 To TTL UART 6PIN Module
 
-To use the converter, complete the host and Raspberry Pi installation and configuraiton actions, listed below, wire the connector to the Pi's GPIO header and connect to the Pi boots.
+To use the converter, complete the host and Raspberry Pi installation and configuration actions, listed below, wire the connector to the Pi's GPIO header and connect to the Pi as it boots.
 
 The following example assumes the above converter, that minicom is used to connect and that the Silicon Labs drivers have been installed on the host:
 
@@ -51,13 +51,13 @@ Shut down the Pi and mount the SD card on the host computer. For recent versions
 /Volumes/bootfs
 ```
 
-Examine the config.txt file in bootfs/firmware and make sure it contains the following:
+Examine the config.txt file in bootfs and make sure it contains the following:
 
 ```
 enable_uart=1
 ```
 
-Examine the cmdline.txt file in bootfs/firmware and make sure it contains something similar to the following:
+Examine the cmdline.txt file in bootfs and make sure it contains something similar to the following:
 
 ```
 console=serial0,115200 console=tty1 root=PARTUUID=3eb82dab-02 rootfstype=ext4 fsck.repair=yes rootwait quiet splash
