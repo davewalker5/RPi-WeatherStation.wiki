@@ -96,7 +96,14 @@ The following connections should be made between the BME280 breakout board and t
 __Notes:__
 1. The above is correct for an 2011 Raspberry Pi but should be checked against the pin-out for the model being used
 
-The following images illustrate this wiring, with black, orange and white jumpers being used for the serial converter GND, RXD and TXD pins, respectively:
+The following images illustrate this wiring using the following colour-coded jumpers:
+
+| Pin | Colour |
+| --- | ------ |
+| 3V3 | Red    |
+| SCL | Yellow |
+| SDA | Green  |
+| GND | Black  |
 
 ![BME280 Wiring](https://github.com/davewalker5/RPi-WeatherStation/blob/main/diagrams/bme280-wiring.jpg)
 
