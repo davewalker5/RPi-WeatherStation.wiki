@@ -114,7 +114,7 @@ other will return output similar to the following:
 
 ### Chip Detection
 
-Complete the installation and wiring instructions, outlined below, then run the following python script from the "src" folder:
+Complete the installation and wiring instructions, outlined below, then edit the following python script, from the "src" folder, to set the bus number and address, and run it:
 
 ```bash
 python3 test-bme-chip.py
@@ -128,7 +128,7 @@ BME280 chip ID: 0x60
 
 ### Read The BME280 Sensors
 
-Assuming this works, run the following python script from the "src" folder"
+Assuming this works, edit the following python script, from the "src" folder, to set the bus number and address, and run it:
 
 ```bash
 python3 read-bme280.py
