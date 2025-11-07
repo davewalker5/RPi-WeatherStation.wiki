@@ -1,10 +1,11 @@
-## BME280 Breakout Board
+## Overview
 
 This project uses the following temperature, humidity and pressure sensor:
 
 > sb components BME280 I2C Temperature Humidity Pressure Sensor Breakout 3.3V
 
-## Raspberry Pi Installation
+
+## Installation
 
 ### Package Installations
 
@@ -108,3 +109,68 @@ The following images illustrate this wiring using the following colour-coded jum
 ![BME280 Wiring](https://github.com/davewalker5/RPi-WeatherStation/blob/main/diagrams/bme280-wiring.jpg)
 
 ![GPIO Wiring](https://github.com/davewalker5/RPi-WeatherStation/blob/main/diagrams/bme280-to-gpio-wiring.jpg)
+
+## Testing the BME280
+
+### Chip Detection
+
+Complete the installation and wiring instructions, outlined below, then run the following python script from the "src" folder:
+
+```bash
+python3 test-bme-chip.py
+```
+
+The script can be transferred to the Pi over the serial connection using the instructions in the "Serial Connection" section. The output from the above command should look similar to the following:
+
+```
+BME280 chip ID: 0x60  
+```
+
+### Read The BME280 Sensors
+
+Assuming this works, run the following python script from the "src" folder"
+
+```bash
+python3 read-bme280.py
+```
+
+The output should look similar to the following:
+
+```
+Temperature: 22.11 °C                               
+Pressure:    997.32 hPa                             
+Humidity:    52.59 % 
+```
+
+### Run the BME Logger
+
+Run the following python script from the "src" folder:
+
+```bash
+python3 bme280-logger.py --bus <bus> --addr <addr> -db "/path/to/sqlite/db"
+```
+
+The bus number and address are identified during installation and testing of the BME280 breakout board, as described below. The "/path/to/sqlite/db" should be the path to the SQLite database where the data is to be logged. That database does not need to be created ahead of time.
+
+Allow it to run for a few minutes. The output should look similar to the following:
+
+```
+Logging to /path/to/sqlite/db (table `readings`) every 60.0s on bus 0 addr 0x76. Ctrl-C to stop.
+2025-10-01T07:54:40Z  T=22.34°C  P=997.32 hPa  H=52.15%
+2025-10-01T07:55:41Z  T=22.36°C  P=997.30 hPa  H=52.14%
+2025-10-01T07:56:41Z  T=22.33°C  P=997.32 hPa  H=51.82%
+```
+
+Press CTRL-C to stop then run the following:
+
+```bash
+sqlite3 /path/to/sqlite/db 'SELECT * FROM readings ORDER BY id DESC LIMIT 5;'
+```
+
+Where "/path/to/sqlite/db" should be the path to the SQLite database where the data has been logged. The output should look similar to this:
+
+```
+38|2025-10-01T07:56:41Z|22.33|997.315234375|51.8212890625|0|0x76
+37|2025-10-01T07:55:41Z|22.36|997.3|52.1435546875|0|0x76
+36|2025-10-01T07:54:40Z|22.34|997.32296875|52.1533203125|0|0x76
+```
