@@ -1,0 +1,83 @@
+## BME280 Breakout Board
+
+This project uses the following temperature, humidity and pressure sensor:
+
+> sb components BME280 I2C Temperature Humidity Pressure Sensor Breakout 3.3V
+
+## Raspberry Pi Installation
+
+### Package Installations
+
+To use the card and enable data persistence using SQLite, the following packages should be installed:
+
+```bash
+sudo apt install i2c-tools
+sudo apt install sqlite3
+```
+
+However, with no WiFi connection the .deb file needs to be downloaded from a suitable source and transferred manually via the Pi's SD card:
+
+- libi2c0_4.2-1+b1_armhf.deb
+- i2c-tools_4.2-1+b1_armhf.deb
+- libsqlite3-0_3.40.1-2+deb12u2_armhf.deb
+- sqlite3_3.40.1-2+deb12u2_armhf.deb
+
+See the section on "Offline Package Installation" for details.
+
+Once the packages are installed, enasure I2C is enabled in config:
+
+```bash
+sudo raspi-config
+```
+
+Then enable I2C in "Interfacing Options" and reboot the Pi.
+
+### Installation Checks
+
+Check that I2C kernel modules are loaded:
+
+```bash
+lsmod | grep i2c
+```
+
+This should produce the following output
+
+```
+i2c_bcm2835
+i2c_dev
+```
+
+Next, check that the I2C device file exists
+
+```bash
+ls -l /dev/i2c-*
+```
+
+You should see:
+
+```
+/dev/i2c-<n>
+```
+
+Where _&lt;n&gt;_ is either 0 or 1.
+
+Finally, scan the bus for devices:
+
+```bash
+sudo i2cdetect -y <bus-number>
+```
+
+Try values for 0 and 1 for the <bus-number>. One of them will return an error and the 
+other will return output similar to the following:
+
+```
+     0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f
+00:                         -- -- -- -- -- -- -- -- 
+10: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- 
+20: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- 
+30: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- 
+40: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- 
+50: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- 
+60: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- 
+70: -- -- -- -- -- -- 76 --      
+```
