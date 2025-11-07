@@ -62,27 +62,6 @@ You should see:
 
 Where _&lt;n&gt;_ is either 0 or 1.
 
-Finally, scan the bus for devices:
-
-```bash
-sudo i2cdetect -y <bus-number>
-```
-
-Try values for 0 and 1 for the <bus-number>. One of them will return an error and the 
-other will return output similar to the following:
-
-```
-     0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f
-00:                         -- -- -- -- -- -- -- -- 
-10: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- 
-20: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- 
-30: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- 
-40: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- 
-50: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- 
-60: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- 
-70: -- -- -- -- -- -- 76 --      
-```
-
 ## Wiring
 
 The following connections should be made between the BME280 breakout board and the GPIO header on the Rasberry Pi:
@@ -109,6 +88,27 @@ The following images illustrate this wiring using the following colour-coded jum
 ![BME280 Wiring](https://github.com/davewalker5/RPi-WeatherStation/blob/main/diagrams/bme280-wiring.jpg)
 
 ![GPIO Wiring](https://github.com/davewalker5/RPi-WeatherStation/blob/main/diagrams/bme280-to-gpio-wiring.jpg)
+
+With the wiring complete, scan the bus for devices:
+
+```bash
+sudo i2cdetect -y <bus-number>
+```
+
+Try values for 0 and 1 for the <bus-number>. One of them will return an error and the 
+other will return output similar to the following:
+
+```
+     0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f
+00:                         -- -- -- -- -- -- -- -- 
+10: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- 
+20: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- 
+30: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- 
+40: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- 
+50: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- 
+60: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- 
+70: -- -- -- -- -- -- 76 --      
+```
 
 ## Testing the BME280
 
