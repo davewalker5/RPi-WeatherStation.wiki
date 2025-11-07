@@ -81,3 +81,23 @@ other will return output similar to the following:
 60: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- 
 70: -- -- -- -- -- -- 76 --      
 ```
+
+## Wiring
+
+The following connections should be made between the BME280 breakout board and the GPIO header on the Rasberry Pi:
+
+| Serial Converter | GPIO Pin Number | GPIO Pin Description |
+| ---------------- | --------------- | -------------------- |
+| 3V3              | 1               | 3V3 Power            |
+| SCL              | 5               | SCL1 I2C             |
+| SOA              | 3               | SDA1 I2C             |
+| GND              | 9               | Ground               |
+
+__Notes:__
+1. The above is correct for an 2011 Raspberry Pi but should be checked against the pin-out for the model being used
+
+The following images illustrate this wiring, with black, orange and white jumpers being used for the serial converter GND, RXD and TXD pins, respectively:
+
+![BME280 Wiring](https://github.com/davewalker5/RPi-WeatherStation/blob/main/diagrams/bme280-wiring.jpg)
+
+![GPIO Wiring](https://github.com/davewalker5/RPi-WeatherStation/blob/main/diagrams/bme280-to-gpio-wiring.jpg)
