@@ -23,7 +23,13 @@ The following endpoints are supported:
 
 ## Example Output
 
-Run the service then using a machine with access to the network to which the Pi is connected, or from the Pi itself, run the following commands to test the service, amending the port to the one on which the service is listening and replacing &lt;pi&gt; to the host name or IP address for the Pi on the local network.
+To run the service, first update the configuration per the instructions under "Configuration Script", then open a terminal window, cd to the working copy of the project and run the following command:
+
+```bash
+./scripts/run-bme-http.sh
+```
+
+Using a machine with access to the network to which the Pi is connected, or from the Pi itself, run the following commands to test the service, amending the port to the one on which the service is listening and replacing &lt;pi&gt; to the host name or IP address for the Pi on the local network.
 
 ### Health Check
 
