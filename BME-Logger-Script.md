@@ -15,7 +15,13 @@ Supported command line arguments are:
 
 If the --once command line argument is specified, the script will take one reading, write it to the database, report it and exit. Otherwise, it will enter a loop until interrupted.
 
-## Example Output
+## Running the Script
+
+To run the script, open a terminal window and cd to the working copy of the project. Review the content of the "run-bme-logger.sh" script and make sure the paramters are correct, then run the following command:
+
+```bash
+./scripts/run-bme-logger.sh
+```
 
 The output from the script should look similar to the following:
 
