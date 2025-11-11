@@ -95,7 +95,7 @@ With the wiring complete, follow the instructions in the "Configuration Script" 
 
 ### Chip Detection
 
-Complete the installation and wiring instructions, outlined above, and update the configuration scrupt, per the instructions under "Configuration Script", then run the following script, from the "scripts" folder:
+Complete the installation and wiring instructions, outlined above, and update the configuration script, per the instructions under "Configuration Script", then run the following script, from the "scripts" folder:
 
 ```bash
 python3 test-bme.sh
