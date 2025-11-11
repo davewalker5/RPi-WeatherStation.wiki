@@ -89,35 +89,16 @@ The following images illustrate this wiring using the following colour-coded jum
 
 ![GPIO Wiring](https://github.com/davewalker5/RPi-WeatherStation/blob/main/diagrams/bme280-to-gpio-wiring.jpg)
 
-With the wiring complete, scan the bus for devices:
-
-```bash
-sudo i2cdetect -y <bus-number>
-```
-
-Try values for 0 and 1 for the <bus-number>. One of them will return an error and the 
-other will return output similar to the following:
-
-```
-     0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f
-00:                         -- -- -- -- -- -- -- -- 
-10: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- 
-20: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- 
-30: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- 
-40: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- 
-50: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- 
-60: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- 
-70: -- -- -- -- -- -- 76 --      
-```
+With the wiring complete, follow the instructions in the "Configuration Script" section to configure the bus number and address.
 
 ## Testing the BME280
 
 ### Chip Detection
 
-Complete the installation and wiring instructions, outlined below, then edit the following python script, from the "src" folder, to set the bus number and address, and run it:
+Complete the installation and wiring instructions, outlined above, and update the configuration scrupt, per the instructions under "Configuration Script", then run the following script, from the "scripts" folder:
 
 ```bash
-python3 test-bme-chip.py
+python3 test-bme.sh
 ```
 
 The script can be transferred to the Pi over the serial connection using the instructions in the "Serial Connection" section. The output from the above command should look similar to the following:
@@ -128,10 +109,10 @@ BME280 chip ID: 0x60
 
 ### Read The BME280 Sensors
 
-Assuming this works, edit the following python script, from the "src" folder, to set the bus number and address, and run it:
+Assuming this works, run the "read-bme.sh" script in the "scripts" folder:
 
 ```bash
-python3 read-bme280.py
+python3 read-bme.sh
 ```
 
 The output should look similar to the following:
