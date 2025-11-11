@@ -17,7 +17,7 @@ If the --once command line argument is specified, the script will take one readi
 
 ## Running the Script
 
-To run the script, open a terminal window and cd to the working copy of the project. Review the content of the "run-bme-logger.sh" script and make sure the paramters are correct, then run the following command:
+To run the script, first update the configuration per the instructions under "Configuration Script", then open a terminal window and cd to the working copy of the project. Review the content of the "run-bme-logger.sh" script and make sure the paramters are correct, then run the following command:
 
 ```bash
 ./scripts/run-bme-logger.sh
