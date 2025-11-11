@@ -141,36 +141,3 @@ Temperature: 22.11 °C
 Pressure:    997.32 hPa                             
 Humidity:    52.59 % 
 ```
-
-### Run the BME Logger
-
-Run the following python script from the "src" folder:
-
-```bash
-python3 bme280-logger.py --bus <bus> --addr <addr> -db "/path/to/sqlite/db"
-```
-
-The bus number and address are identified during installation and testing of the BME280 breakout board, as described below. The "/path/to/sqlite/db" should be the path to the SQLite database where the data is to be logged. That database does not need to be created ahead of time.
-
-Allow it to run for a few minutes. The output should look similar to the following:
-
-```
-Logging to /path/to/sqlite/db (table `readings`) every 60.0s on bus 0 addr 0x76. Ctrl-C to stop.
-2025-10-01T07:54:40Z  T=22.34°C  P=997.32 hPa  H=52.15%
-2025-10-01T07:55:41Z  T=22.36°C  P=997.30 hPa  H=52.14%
-2025-10-01T07:56:41Z  T=22.33°C  P=997.32 hPa  H=51.82%
-```
-
-Press CTRL-C to stop then run the following:
-
-```bash
-sqlite3 /path/to/sqlite/db 'SELECT * FROM readings ORDER BY id DESC LIMIT 5;'
-```
-
-Where "/path/to/sqlite/db" should be the path to the SQLite database where the data has been logged. The output should look similar to this:
-
-```
-38|2025-10-01T07:56:41Z|22.33|997.315234375|51.8212890625|0|0x76
-37|2025-10-01T07:55:41Z|22.36|997.3|52.1435546875|0|0x76
-36|2025-10-01T07:54:40Z|22.34|997.32296875|52.1533203125|0|0x76
-```
