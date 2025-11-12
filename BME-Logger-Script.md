@@ -25,7 +25,9 @@ To run the script, first update the configuration per the instructions under "Co
 The output from the script should look similar to the following:
 
 ```
-Logging to /path/to/sqlite/db (table `readings`) every 60.0s on bus 0 addr 0x76. Ctrl-C to stop.
+BME280 is on bus 0 at address 0x76
+Logging to /path/to/sqlite/db every 60.0s
+Ctrl-C to stop
 2025-10-01T07:54:40Z  T=22.34°C  P=997.32 hPa  H=52.15%
 2025-10-01T07:55:41Z  T=22.36°C  P=997.30 hPa  H=52.14%
 2025-10-01T07:56:41Z  T=22.33°C  P=997.32 hPa  H=51.82%
@@ -38,7 +40,7 @@ Press CTRL-C to stop.
 To list readings that have been written to the database on the terminal, use the following:
 
 ```bash
-sqlite3 /path/to/sqlite/db 'SELECT * FROM readings ORDER BY id DESC LIMIT 5;'
+sqlite3 /path/to/sqlite/db 'SELECT * FROM BME280_READINGS ORDER BY id DESC LIMIT 5;'
 ```
 
 Where "/path/to/sqlite/db" should be the path to the SQLite database where the data has been logged. The output should look similar to this:
