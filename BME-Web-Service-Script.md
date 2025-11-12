@@ -7,7 +7,6 @@ Supported command line arguments are:
 | Argument | Default     | Description                                                 |
 | -------- | ----------- | ----------------------------------------------------------- |
 | --db     | ./bme280.db | Path to the SQLite database                                 |
-| --table  | readings    | Name of the table to write readings to                      |
 | --bus    | 0           | I2C bus number (0 or 1 on a Raspberry Pi 1B)                |
 | --addr   | 0x76        | I2C address (0x76 or 0x77)                                  |
 | --host   | 0.0.0.0     | Bind address for the service. 0.0.0.0 exposes it on the LAN |
