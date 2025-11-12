@@ -15,10 +15,10 @@ Supported command line arguments are:
 
 The following endpoints are supported:
 
-| Endpoint    | Description                               |
-| ----------- | ----------------------------------------- |
-| /api/health | Show the health of the service            |
-| /api/latest | Show the current reading from the sensors |
+| Endpoint    | Description                                                |
+| ----------- | ---------------------------------------------------------- |
+| /api/health | Show the health of the service                             |
+| /api/latest | Show the latest reading captured by the background sampler |
 
 ## Example Output
 
@@ -33,7 +33,7 @@ Using a machine with access to the network to which the Pi is connected, or from
 ### Health Check
 
 ```bash
-curl http://<pi>:8080/health
+curl http://<pi>:8080/api/health
 ```
 
 Example output is:
@@ -42,22 +42,10 @@ Example output is:
 {"status":"ok","time":"2025-11-11T10:10:51Z"}
 ```
 
-### Current Reading
+### Latest Reading
 
 ```bash
-curl http://<pi>:8080/api/now
-```
-
-Example output is:
-
-```
-{"time_utc":"2025-11-11T10:15:01Z","temperature_c":21.19,"pressure_hpa":999.11,"humidity_pct":52.1}
-```
-
-### Previous Reading
-
-```bash
-curl http://<pi>:8080/api/last
+curl http://<pi>:8080/api/latest
 ```
 
 Example output is:
