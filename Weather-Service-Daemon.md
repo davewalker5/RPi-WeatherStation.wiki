@@ -1,4 +1,4 @@
-The BME Web Service can be run as a daemon using systemd. To configure the daemon:
+The Weather Service can be run as a daemon using systemd. To configure the daemon:
 
 - Create a folder that will be accessible to the service where the source and environment file can be stored
 - A folder in /opt is recommended as this will be accessible and avoids permissions issues running the service
@@ -23,20 +23,24 @@ sudo systemctl status weather.service
 - The output from the status command should be similar to the following:
 
 ```
-weather.service - Weather logger + HTTP API (BME280)
+weather.service - Raspberry Pi Weather Service
      Loaded: loaded (/etc/systemd/system/weather.service; enabled; preset: enabled)
-     Active: active (running) since Wed 2025-11-12 09:55:58 GMT; 4min 34s ago
-   Main PID: 10438 (python3)
+     Active: active (running) since Thu 2025-11-13 08:23:50 GMT; 16s ago
+   Main PID: 16084 (python3)
       Tasks: 2 (limit: 226)
-        CPU: 3.683s
+        CPU: 3.337s
      CGroup: /system.slice/weather.service
-             └─10438 /usr/bin/python3 -m main.bme-http --db /opt/weather/data/bme280.db --bus 0 --addr 0x76 --interval 60 --host 0.0.0.0 --port 80
+             └─16084 /usr/bin/python3 -m main.weather-service --db /opt/weather/data/weather.db --retention 43200 --bus 0 --bme-addr 0x76 --interval 60 --host 0.0.0.0 --port 80
 
-Nov 12 09:55:58 pi1b systemd[1]: Started weather.service - Weather logger + HTTP API (BME280).
-Nov 12 09:56:08 pi1b python3[10438]: BME280 is on bus 0 at address 0x76
-Nov 12 09:56:08 pi1b python3[10438]: Database is at /opt/weather/data/bme280.db
-Nov 12 09:56:08 pi1b python3[10438]: Serving on http://0.0.0.0:80
-Nov 12 09:56:08 pi1b python3[10438]: Ctrl-C to stop
+Nov 13 08:23:50 pi1b systemd[1]: Started weather.service - Raspberry Pi Weather Service.
+Nov 13 08:24:04 pi1b python3[16084]: WEATHER-SERVICE.PY
+Nov 13 08:24:04 pi1b python3[16084]: port : 80
+Nov 13 08:24:04 pi1b python3[16084]: host : 0.0.0.0
+Nov 13 08:24:04 pi1b python3[16084]: bus : 0
+Nov 13 08:24:04 pi1b python3[16084]: bme_addr : 0x76
+Nov 13 08:24:04 pi1b python3[16084]: db : /opt/weather/data/weather.db
+Nov 13 08:24:04 pi1b python3[16084]: interval : 60.0
+Nov 13 08:24:04 pi1b python3[16084]: retention : 43200
 ```
 
 - The service logs to the systemd journal
@@ -49,11 +53,15 @@ journalctl -u weather.service -n 20 -e
 - The output should be similar to the following:
 
 ```
-Nov 12 09:55:58 pi1b systemd[1]: Started weather.service - Weather logger + HTTP API (BME280).
-Nov 12 09:56:08 pi1b python3[10438]: BME280 is on bus 0 at address 0x76
-Nov 12 09:56:08 pi1b python3[10438]: Database is at /opt/weather/data/bme280.db
-Nov 12 09:56:08 pi1b python3[10438]: Serving on http://0.0.0.0:80
-Nov 12 09:56:08 pi1b python3[10438]: Ctrl-C to stop
+Nov 13 08:23:50 pi1b systemd[1]: Started weather.service - Raspberry Pi Weather Service.
+Nov 13 08:24:04 pi1b python3[16084]: WEATHER-SERVICE.PY
+Nov 13 08:24:04 pi1b python3[16084]: port : 80
+Nov 13 08:24:04 pi1b python3[16084]: host : 0.0.0.0
+Nov 13 08:24:04 pi1b python3[16084]: bus : 0
+Nov 13 08:24:04 pi1b python3[16084]: bme_addr : 0x76
+Nov 13 08:24:04 pi1b python3[16084]: db : /opt/weather/data/weather.db
+Nov 13 08:24:04 pi1b python3[16084]: interval : 60.0
+Nov 13 08:24:04 pi1b python3[16084]: retention : 43200
 ```
 
 - To stop the service and prevent it from running at startup, run the following commands:
