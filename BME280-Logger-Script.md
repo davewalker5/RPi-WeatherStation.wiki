@@ -26,12 +26,18 @@ To run the script, first update the configuration per the instructions under "Co
 The output from the script should look similar to the following:
 
 ```
-BME280 is on bus 0 at address 0x76
-Logging to /path/to/sqlite/db every 60.0s
-Ctrl-C to stop
-2025-10-01T07:54:40Z  T=22.34°C  P=997.32 hPa  H=52.15%
-2025-10-01T07:55:41Z  T=22.36°C  P=997.30 hPa  H=52.14%
-2025-10-01T07:56:41Z  T=22.33°C  P=997.32 hPa  H=51.82%
+BME-LOGGER.PY
+
+db : /home/dave/Development/Projects/RPi-WeatherStation/data/weather.db
+retention : 43200
+interval : 60.0
+bus : 0
+bme_addr : 0x76
+once : False
+
+2025-11-16T09:29:38+00:00Z  T=21.12°C  P=1006.58 hPa  H=53.87%
+2025-11-16T09:30:39+00:00Z  T=21.07°C  P=1006.59 hPa  H=53.91%
+2025-11-16T09:31:39+00:00Z  T=21.07°C  P=1006.61 hPa  H=54.03%
 ```
 
 Press CTRL-C to stop.
