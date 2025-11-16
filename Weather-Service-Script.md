@@ -4,22 +4,26 @@ The Weather Service is a Python script that presents a simple web service that c
 
 Supported command line arguments are:
 
-| Argument    | Default      | Description                                                 |
-| ----------- | ------------ | ----------------------------------------------------------- |
-| --db        | ./weather.db | Path to the SQLite database                                 |
-| --retention | 43200        | Data retention period in minutes                            |
-| --interval  | 60           | Sampling interval in seconds                                |
-| --bus       | 0            | I2C bus number (0 or 1 on a Raspberry Pi 1B)                |
-| --bme-addr  | 0x76         | I2C address (0x76 or 0x77)                                  |
-| --host      | 0.0.0.0      | Bind address for the service. 0.0.0.0 exposes it on the LAN |
-| --port      | 8080         | Port to listen on                                           |
+| Argument              | Default      | Description                                                       |
+| --------------------- | ------------ | ----------------------------------------------------------------- |
+| --db                  | ./weather.db | Path to the SQLite database                                       |
+| --retention           | 43200        | Data retention period in minutes                                  |
+| --interval            | 60           | Sampling interval in seconds                                      |
+| --bus                 | 0            | I2C bus number                                                    |
+| --bme-addr            | 0x76         | BME280 I2C address                                                |
+| --veml-addr           | 0x10         | VEML7700 I2C address                                              |
+| --veml-gain           | 0.25         | Gain (light sensor sensitivity)                                   |
+| --veml-integration-ms | 100          | Integration time (light collection time to produce a reading), ms |
+| --host                | 0.0.0.0      | Bind address for the service. 0.0.0.0 exposes it on the LAN       |
+| --port                | 8080         | Port to listen on                                                 |
 
 The following endpoints are supported:
 
-| Endpoint    | Description                                                        |
-| ----------- | ------------------------------------------------------------------ |
-| /api/health | Show the health of the service                                     |
-| /api/bme    | Show the latest BME280 readings captured by the background sampler |
+| Endpoint    | Description                                                         |
+| ----------- | ------------------------------------------------------------------- |
+| /api/health | Show the health of the service                                      |
+| /api/bme    | Show the latest BME280 readings captured by the background sampler  |
+| /api/veml   | Show the latest VEML770 readings captured by the background sampler |
 
 ## Example Output
 
@@ -43,7 +47,7 @@ Example output is:
 {"status":"ok","time":"2025-11-11T10:10:51Z"}
 ```
 
-### Latest BME Sensor Readings
+### Latest BME280 Sensor Readings
 
 ```bash
 curl http://<pi>:8080/api/bme
@@ -53,4 +57,16 @@ Example output is:
 
 ```
 {"time_utc":"2025-11-11T10:15:01Z","temperature_c":21.19,"pressure_hpa":999.11,"humidity_pct":52.1}
+```
+
+### Latest VEML7700 Sensor Readings
+
+```bash
+curl http://<pi>:8080/api/veml
+```
+
+Example output is:
+
+```
+{"time_utc":"2025-11-16T09:20:50+00:00Z","gain":0.25,"integration_time_ms":100,"als":67,"white":181,"illuminance_lux":15.44}
 ```
