@@ -1,17 +1,17 @@
 
 ## Overview
 
-The BME Logger is a Python script that reads the BME sensors at specified intervals, reports the results to the terminal window running the application and writes them to a SQLite database.
+The BME Logger is a Python script that reads the BME280 sensors at specified intervals, reports the results to the terminal window running the application and writes them to a SQLite database.
 
 Supported command line arguments are:
 
-| Argument    | Default      | Description                                  |
-| ----------- | ------------ | -------------------------------------------- |
-| --db        | ./weather.db | Path to the SQLite database                  |
-| --retention | 43200        | Data retention period in minutes             |
-| --interval  | 60           | Sampling interval in seconds                 |
-| --bus       | 0            | I2C bus number (0 or 1 on a Raspberry Pi 1B) |
-| --bme-addr  | 0x76         | I2C address (0x76 or 0x77)                   |
+| Argument    | Default      | Description                      |
+| ----------- | ------------ | -------------------------------- |
+| --db        | ./weather.db | Path to the SQLite database      |
+| --retention | 43200        | Data retention period in minutes |
+| --interval  | 60           | Sampling interval in seconds     |
+| --bus       | 0            | I2C bus number                   |
+| --bme-addr  | 0x76         | BME280 I2C address               |
 
 If the --once command line argument is specified, the script will take one reading, write it to the database, report it and exit. Otherwise, it will enter a loop until interrupted.
 
