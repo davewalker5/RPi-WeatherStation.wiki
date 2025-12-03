@@ -1,11 +1,15 @@
-The "config.sh" script in the scripts folder sets the environment required to run the Python scripts. This includes the bus number and address for the BME breakout card:
+The "config.sh" script in the scripts folder sets the environment required to run the Python scripts, as follows:
 
-```
-export BUS_NUMBER=0
-export ADDR=0x76
-```
 
-To set these values, ensure the BME280 breakout card is connected to the Raspberry Pi then enter the following command in a terminal on the Pi:
+| Variable              | Default                                                           | Description                     | Related Wiki Section   |
+| --------------------- | ----------------------------------------------------------------- | ------------------------------- | ---------------------- |
+| BUS_NUMBER            | 1                                                                 | I2C bus number                  | Install I2C and SQLite |
+| BME_ADDR              | 0x76                                                              | BME280 address                  | BME280 Breakout        |
+| VEML_ADDR             | 0x10                                                              | VEML7700 address                | VEML7700 Breakout      |
+| VEML_GAIN             | 0.25                                                              | Gain (light sensor sensitivity) | VEML Logger Script     |
+| VEML_INTEGRATION_TIME | Integration time (light collection time to produce a reading), ms | VEML Logger Script              |
+
+The bus number and addresses can be determined using the following command in a terminal on the Pi:
 
 ```bash
 sudo i2cdetect -y <bus-number>
@@ -17,7 +21,7 @@ other will return output similar to the following:
 ```
      0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f
 00:                         -- -- -- -- -- -- -- -- 
-10: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- 
+10: 10 -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- 
 20: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- 
 30: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- 
 40: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- 
@@ -26,4 +30,4 @@ other will return output similar to the following:
 70: -- -- -- -- -- -- 76 --      
 ```
 
-Update the BUS_NUMBER and ADDR in config.sh to reflect the bus number that returned a value and the value returned by the detection.
+Update the BUS_NUMBER and the addresses in config.sh to reflect the bus number that returned a value and the values returned by the detection.
