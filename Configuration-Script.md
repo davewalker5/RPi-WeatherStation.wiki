@@ -7,7 +7,7 @@ The "config.sh" script in the scripts folder sets the environment required to ru
 | BME_ADDR              | 0x76                                                              | BME280 address                  | BME280 Breakout        |
 | VEML_ADDR             | 0x10                                                              | VEML7700 address                | VEML7700 Breakout      |
 | VEML_GAIN             | 0.25                                                              | Gain (light sensor sensitivity) | VEML Logger Script     |
-| VEML_INTEGRATION_TIME | Integration time (light collection time to produce a reading), ms | VEML Logger Script              |
+| VEML_INTEGRATION_TIME | Integration time, ms | VEML Logger Script              |
 
 The bus number and addresses can be determined using the following command in a terminal on the Pi:
 
