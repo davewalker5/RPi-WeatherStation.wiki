@@ -85,12 +85,12 @@ The following connections should be made between the serial converter and the GP
 | Serial Converter | GPIO Pin Number | GPIO Pin Description          |
 | ---------------- | --------------- | ----------------------------- |
 | GND              | 6               | Ground                        |
-| RXD              | 8               | GPIO14 UART0_TXD <sup>1</sup> |
+| RXD              | 8               | GPIO14 UART0_TXD <sup>1</sup> | 
 | TXD              | 10              | GPIO14 UART0_RXD <sup>1</sup> |
 
 __Notes:__
 1. Note the RXD/TXD crossover
-2. The above is correct for an 2011 Raspberry Pi but should be checked against the pin-out for the model being used
+2. The above is correct for a Waveshare Raspberry Pi Zero WH but should be checked against the pin-out for the model being used
 
 The following images illustrate this wiring, with black, orange and white jumpers being used for the serial converter GND, RXD and TXD pins, respectively:
 
