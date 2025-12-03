@@ -1,6 +1,6 @@
 ## Overview
 
-The Raspberry Pi 1B lacks WiFi capability so in the absence of a USB WiFi dongle a USB-to-TTL UART connector is a suitable alternative. The connector used in this project is:
+The serial connector used in this project is:
 
 > WINGONEER<sup>®</sup> CP2104 Serial Converter USB 2.0 To TTL UART 6PIN Module
 
@@ -57,13 +57,13 @@ Examine the config.txt file in bootfs and make sure it contains the following:
 enable_uart=1
 ```
 
-Examine the cmdline.txt file in bootfs and make sure it contains something similar to the following:
+Examine the cmdline.txt file in bootfs and make sure it includes the following:
 
 ```
-console=serial0,115200 console=tty1 root=PARTUUID=3eb82dab-02 rootfstype=ext4 fsck.repair=yes rootwait quiet splash
+console=serial0,115200
 ```
 
-"serial0,115200" is required and it's essential the line does _not_ contain the following:
+Also make sure it does _not_ include the following:
 
 ```
 plymouth.ignore-serial-consoles
