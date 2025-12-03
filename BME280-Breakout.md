@@ -4,77 +4,20 @@ This project uses the following temperature, humidity and pressure sensor:
 
 > sb components BME280 I2C Temperature Humidity Pressure Sensor Breakout 3.3V
 
-
-## Installation
-
-### Package Installations
-
-To use the card and enable data persistence using SQLite, the following packages should be installed:
-
-```bash
-sudo apt install i2c-tools
-sudo apt install sqlite3
-```
-
-However, with no WiFi connection the .deb file needs to be downloaded from a suitable source and transferred manually via the Pi's SD card:
-
-- libi2c0_4.2-1+b1_armhf.deb
-- i2c-tools_4.2-1+b1_armhf.deb
-- libsqlite3-0_3.40.1-2+deb12u2_armhf.deb
-- sqlite3_3.40.1-2+deb12u2_armhf.deb
-
-See the section on "Offline Package Installation" for details.
-
-Once the packages are installed, enasure I2C is enabled in config:
-
-```bash
-sudo raspi-config
-```
-
-Then enable I2C in "Interfacing Options" and reboot the Pi.
-
-### Installation Checks
-
-Check that I2C kernel modules are loaded:
-
-```bash
-lsmod | grep i2c
-```
-
-This should produce the following output
-
-```
-i2c_bcm2835
-i2c_dev
-```
-
-Next, check that the I2C device file exists
-
-```bash
-ls -l /dev/i2c-*
-```
-
-You should see:
-
-```
-/dev/i2c-<n>
-```
-
-Where _&lt;n&gt;_ is either 0 or 1.
-
 ## Wiring
 
 The following connections should be made between the BME280 breakout board and the GPIO header on the Rasberry Pi:
 
-| Serial Converter | GPIO Pin Number | GPIO Pin Description |
-| ---------------- | --------------- | -------------------- |
-| 3V3              | 1               | 3V3 Power            |
-| SCL              | 5               | SCL1 I2C             |
-| SOA              | 3               | SDA1 I2C             |
-| GND              | 9               | Ground               |
+| Serial Converter | GPIO Pin Number | GPIO Pin Description | Jumper Colour |
+| ---------------- | --------------- | -------------------- | ------------- |
+| 3V3              | 1               | 3V3 Power            | Red           |
+| SDA              | 3               | SDA I2C              | Green         |
+| SCL              | 5               | SCL I2C              | Yellow        |
+| GND              | 9               | Ground               | Black         |
 
 __Notes:__
-1. The above is correct for an 2011 Raspberry Pi but should be checked against the pin-out for the model being used
+1. The above is correct for a Waveshare Raspberry Pi Zero WH but should be checked against the pin-out for the model being used
+2. Jumper colours are obviously up to the user!
 
 The following images illustrate this wiring using the following colour-coded jumpers:
 
@@ -85,40 +28,62 @@ The following images illustrate this wiring using the following colour-coded jum
 | SDA | Green  |
 | GND | Black  |
 
-![BME280 Wiring](https://github.com/davewalker5/RPi-WeatherStation/blob/main/diagrams/bme280-wiring.jpg)
-
-![GPIO Wiring](https://github.com/davewalker5/RPi-WeatherStation/blob/main/diagrams/bme280-to-gpio-wiring.jpg)
-
 With the wiring complete, follow the instructions in the "Configuration Script" section to configure the bus number and address.
 
-## Testing the BME280
+## Installing and Testing the BME280
+
+- Follow the instructions in the "Install I2C and SQLite" section
+- Complete the installation and wiring instructions, outlined above
+- Follow the instructions in the "Configuration Script" section to set the bus number and the BME280 address
+- Clone the RPi-WeatherStation repository:
+
+```bash
+git clone git@github.com:davewalker5/RPi-WeatherStation.git
+```
 
 ### Chip Detection
 
-Complete the installation and wiring instructions, outlined above, and update the configuration script, per the instructions under "Configuration Script", then run the following script, from the "scripts" folder:
+Run the following script:
 
 ```bash
-python3 test-bme.sh
+python3 ./scripts/test-bme.sh
 ```
 
 The script can be transferred to the Pi over the serial connection using the instructions in the "Serial Connection" section. The output from the above command should look similar to the following:
 
 ```
+PYTHONPATH       : RPi-WeatherStation/src:RPi-WeatherStation/tests
+I2C Bus Number   : 1
+BME280 Address   : 0x76
+VEML7700 Address : 0x10
+VEML7700 Gain    : 0.25
+VEML7700 IT      : 100
+
 BME280 chip ID: 0x60  
 ```
 
 ### Read The BME280 Sensors
 
-Assuming this works, run the "read-bme.sh" script in the "scripts" folder:
+Assuming this works, run the "read-bme.sh" script:
 
 ```bash
-python3 read-bme.sh
+python3 ./scripts/read-bme.sh
 ```
 
 The output should look similar to the following:
 
 ```
-Temperature: 22.11 °C                               
-Pressure:    997.32 hPa                             
-Humidity:    52.59 % 
+PYTHONPATH       : RPi-WeatherStation/src:RPi-WeatherStation/tests
+I2C Bus Number   : 1
+BME280 Address   : 0x76
+VEML7700 Address : 0x10
+VEML7700 Gain    : 0.25
+VEML7700 IT      : 100
+
+READ-BME.PY
+
+bus : 1                                                  
+bme_addr : 0x76
+                                                       
+2025-12-03T17:35:58+00:00Z  T=24.35°C  P=1000.12 hPa  H=36.83%
 ```
