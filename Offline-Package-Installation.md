@@ -8,7 +8,7 @@ The following summarises the architecture for various models of Raspberry Pi:
 | Raspberry Pi 2                 | -                          | ARMv7        | Yes    | No     |
 | Raspberry Pi 3, 4, 5, Zero 2 W | -                          | ARMv8        | Yes    | Yes    |
 
-The 1B used in this project is ARMv6 and the latest debian packages don't run cleanly on it, often giving "illegal instruction" errors, as they assume ARMv7 and later.
+For ARMv6, the latest debian packages don't run cleanly on it, often giving "illegal instruction" errors, as they assume ARMv7 and later.
 
 ## Download
 
