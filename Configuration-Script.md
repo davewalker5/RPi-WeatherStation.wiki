@@ -1,13 +1,13 @@
 The "config.sh" script in the scripts folder sets the environment required to run the Python scripts, as follows:
 
 
-| Variable              | Default                                                           | Description                     | Related Wiki Section   |
-| --------------------- | ----------------------------------------------------------------- | ------------------------------- | ---------------------- |
-| BUS_NUMBER            | 1                                                                 | I2C bus number                  | Install I2C and SQLite |
-| BME_ADDR              | 0x76                                                              | BME280 address                  | BME280 Breakout        |
-| VEML_ADDR             | 0x10                                                              | VEML7700 address                | VEML7700 Breakout      |
-| VEML_GAIN             | 0.25                                                              | Gain (light sensor sensitivity) | VEML Logger Script     |
-| VEML_INTEGRATION_TIME | Integration time, ms | VEML Logger Script              |
+| Variable              | Default | Description                     | Related Wiki Section   |
+| --------------------- | ------- | ------------------------------- | ---------------------- |
+| BUS_NUMBER            | 1       | I2C bus number                  | Install I2C and SQLite |
+| BME_ADDR              | 0x76    | BME280 address                  | BME280 Breakout        |
+| VEML_ADDR             | 0x10    | VEML7700 address                | VEML7700 Breakout      |
+| VEML_GAIN             | 0.25    | Gain (light sensor sensitivity) | VEML Logger Script     |
+| VEML_INTEGRATION_TIME | 100     | Integration time, ms            | VEML Logger Script     |
 
 The bus number and addresses can be determined using the following command in a terminal on the Pi:
 
