@@ -2,7 +2,7 @@
 
 This project uses the following 2-line LCD display:
 
-> Freenove I2C IIC LCD 1602 Module
+> Freenove I2C IIC LCD 1602 Module (FNK0079)
 
 ## Wiring
 
