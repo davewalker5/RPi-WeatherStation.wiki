@@ -4,6 +4,10 @@ This project uses the following 2-line LCD display:
 
 > Freenove I2C IIC LCD 1602 Module (FNK0079)
 
+Tutorials and downloads for the display are available at the following URL, though they are not necessary for this weather station project:
+
+[http://freenove.com/tutorial](http://freenove.com/tutorial)
+
 ## Wiring
 
 The following connections should be made between the BME280 breakout board and the GPIO header on the Rasberry Pi:
