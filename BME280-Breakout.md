@@ -38,7 +38,7 @@ Run the following script:
 python3 ./scripts/test-bme.sh
 ```
 
-The script can be transferred to the Pi over the serial connection using the instructions in the "Serial Connection" section. The output from the above command should look similar to the following:
+The output from the above command should look similar to the following:
 
 ```
 PYTHONPATH       : RPi-WeatherStation/src:RPi-WeatherStation/tests
@@ -53,7 +53,7 @@ BME280 chip ID: 0x60
 
 ### Read The BME280 Sensors
 
-Assuming this works, run the "read-bme.sh" script:
+Run the "read-bme.sh" script:
 
 ```bash
 python3 ./scripts/read-bme.sh
