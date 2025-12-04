@@ -19,8 +19,6 @@ __Notes:__
 1. The above is correct for a Waveshare Raspberry Pi Zero WH but should be checked against the pin-out for the model being used
 2. Jumper colours are obviously up to the user!
 
-With the wiring complete, follow the instructions in the "Configuration Script" section to configure the bus number and address.
-
 ## Installing and Testing the BME280
 
 - Follow the instructions in the "Install I2C and SQLite" section
