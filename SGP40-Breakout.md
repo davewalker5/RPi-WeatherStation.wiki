@@ -24,8 +24,75 @@ __Notes:__
 - Follow the instructions in the "Install I2C and SQLite" section
 - Complete the installation and wiring instructions, outlined above
 - Follow the instructions in the "Configuration Script" section to set the bus number and the BME280 address
+- Install the sensiron VOC index globally:
+
+```bash
+sudo pip3 install sensirion-i2c-sgp4x
+sudo pip3 install sensirion-gas-index-algorithm
+```
+
+- Installing globally means they are available to the weather service daemon without the need to create a Virtual Environment
 - Clone the RPi-WeatherStation repository:
 
 ```bash
 git clone git@github.com:davewalker5/RPi-WeatherStation.git
 ```
+
+### Raw Read Test
+
+Run the "test-sgp40.sh" script:
+
+```bash
+python3 ./scripts/test-sgp40.sh
+```
+
+The output should look similar to the following:
+
+```
+PYTHONPATH       : RPi-WeatherStation/src:RPi-WeatherStation/tests
+I2C Bus Number   : 1
+BME280 Address   : 0x76
+VEML7700 Address : 0x10
+VEML7700 Gain    : 0.25
+VEML7700 IT      : 100
+SGP40 Address    : 0x59
+LCD Address      : 0x27
+Sample Interval  : 60.0
+Display Interval : 5.0
+
+Bus = 1, Address = 89 (0x59)
+Raw value: 65529, CRC: 10
+```
+
+### VOC Index Integration
+
+Run the "test-sgp40-voc.sh" script:
+
+```bash
+python3 ./scripts/test-sgp40-voc.sh
+```
+
+The output should look similar to the following:
+
+```
+PYTHONPATH       : RPi-WeatherStation/src:RPi-WeatherStation/testsRPi-WeatherStation/tests
+I2C Bus Number   : 1
+BME280 Address   : 0x76
+VEML7700 Address : 0x10
+VEML7700 Gain    : 0.25
+VEML7700 IT      : 100
+SGP40 Address    : 0x59
+LCD Address      : 0x27
+Sample Interval  : 60.0
+Display Interval : 5.0
+
+Bus = 1, Address = 89 (0x59)
+SRAW: 29894 | VOC Index:   0 | Excellent
+SRAW: 29893 | VOC Index:   0 | Excellent
+SRAW: 29923 | VOC Index:  78 | Excellent
+SRAW: 29921 | VOC Index:  79 | Excellent
+SRAW: 29915 | VOC Index:  80 | Good
+SRAW: 29910 | VOC Index:  81 | Good
+```
+
+It will continue taking readings until interrupted with CTRL-C.
