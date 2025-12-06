@@ -24,24 +24,24 @@ sudo systemctl status weather.service
 
 ```
 ● weather.service - Raspberry Pi Weather Service
-     Loaded: loaded (/etc/systemd/system/weather.service; enabled; preset: enabled)
-     Active: active (running) since Sun 2025-11-16 09:16:13 GMT; 49s ago
-   Main PID: 18206 (python3)
-      Tasks: 2 (limit: 226)
-        CPU: 4.088s
+     Loaded: loaded (/etc/systemd/system/weather.service; disabled; vendor preset: enabled)
+     Active: active (running) since Sat 2025-12-06 11:13:49 GMT; 7s ago
+   Main PID: 6884 (python3)
+      Tasks: 3 (limit: 876)
+        CPU: 2.366s
      CGroup: /system.slice/weather.service
-             └─18206 /usr/bin/python3 -m main.weather-service --db /opt/weather/data/weather.db --retention 43200 --bus 0 --bme-addr 0x76 --veml-addr 0x10 --veml-gain 0.25 --veml->
+             └─6884 /usr/bin/python3 -m main.weather-service --db /opt/weather/data/weather.db --retention 43200 --bus 1 --bme-addr 0x76 --veml-addr 0x10 --veml-gain 0.25 --veml-i>
 
-Nov 16 09:16:44 pi1b python3[18206]: port : 80
-Nov 16 09:16:44 pi1b python3[18206]: host : 0.0.0.0
-Nov 16 09:16:44 pi1b python3[18206]: bus : 0
-Nov 16 09:16:44 pi1b python3[18206]: bme_addr : 0x76
-Nov 16 09:16:44 pi1b python3[18206]: veml_addr : 0x10
-Nov 16 09:16:44 pi1b python3[18206]: veml_gain : 0.25
-Nov 16 09:16:44 pi1b python3[18206]: veml_integration_ms : 100
-Nov 16 09:16:44 pi1b python3[18206]: db : /opt/weather/data/weather.db
-Nov 16 09:16:44 pi1b python3[18206]: interval : 60.0
-Nov 16 09:16:44 pi1b python3[18206]: retention : 43200
+Dec 06 11:13:51 weatherpi python3[6884]: veml_addr : 0x10
+Dec 06 11:13:51 weatherpi python3[6884]: veml_gain : 0.25
+Dec 06 11:13:51 weatherpi python3[6884]: veml_integration_ms : 100
+Dec 06 11:13:51 weatherpi python3[6884]: sgp_addr : 0x59
+Dec 06 11:13:51 weatherpi python3[6884]: lcd_addr : 0x27
+Dec 06 11:13:51 weatherpi python3[6884]: db : /opt/weather/data/weather.db
+Dec 06 11:13:51 weatherpi python3[6884]: sample_interval : 60.0
+Dec 06 11:13:51 weatherpi python3[6884]: display_interval : 5.0
+Dec 06 11:13:51 weatherpi python3[6884]: no_lcd : False
+Dec 06 11:13:51 weatherpi python3[6884]: retention : 43200
 ```
 
 - The service logs to the systemd journal
@@ -54,18 +54,22 @@ journalctl -u weather.service -n 20 -e
 - The output should be similar to the following:
 
 ```
-Nov 16 09:16:13 pi1b systemd[1]: Started weather.service - Raspberry Pi Weather Service.
-Nov 16 09:16:44 pi1b python3[18206]: WEATHER-SERVICE.PY
-Nov 16 09:16:44 pi1b python3[18206]: port : 80
-Nov 16 09:16:44 pi1b python3[18206]: host : 0.0.0.0
-Nov 16 09:16:44 pi1b python3[18206]: bus : 0
-Nov 16 09:16:44 pi1b python3[18206]: bme_addr : 0x76
-Nov 16 09:16:44 pi1b python3[18206]: veml_addr : 0x10
-Nov 16 09:16:44 pi1b python3[18206]: veml_gain : 0.25
-Nov 16 09:16:44 pi1b python3[18206]: veml_integration_ms : 100
-Nov 16 09:16:44 pi1b python3[18206]: db : /opt/weather/data/weather.db
-Nov 16 09:16:44 pi1b python3[18206]: interval : 60.0
-Nov 16 09:16:44 pi1b python3[18206]: retention : 43200
+Dec 06 11:13:49 weatherpi systemd[1]: Started Raspberry Pi Weather Service.
+Dec 06 11:13:51 weatherpi python3[6884]: WEATHER-SERVICE.PY
+Dec 06 11:13:51 weatherpi python3[6884]: port : 80
+Dec 06 11:13:51 weatherpi python3[6884]: host : 0.0.0.0
+Dec 06 11:13:51 weatherpi python3[6884]: bus : 1
+Dec 06 11:13:51 weatherpi python3[6884]: bme_addr : 0x76
+Dec 06 11:13:51 weatherpi python3[6884]: veml_addr : 0x10
+Dec 06 11:13:51 weatherpi python3[6884]: veml_gain : 0.25
+Dec 06 11:13:51 weatherpi python3[6884]: veml_integration_ms : 100
+Dec 06 11:13:51 weatherpi python3[6884]: sgp_addr : 0x59
+Dec 06 11:13:51 weatherpi python3[6884]: lcd_addr : 0x27
+Dec 06 11:13:51 weatherpi python3[6884]: db : /opt/weather/data/weather.db
+Dec 06 11:13:51 weatherpi python3[6884]: sample_interval : 60.0
+Dec 06 11:13:51 weatherpi python3[6884]: display_interval : 5.0
+Dec 06 11:13:51 weatherpi python3[6884]: no_lcd : False
+Dec 06 11:13:51 weatherpi python3[6884]: retention : 43200
 ```
 
 - To stop the service and prevent it from running at startup, run the following commands:
