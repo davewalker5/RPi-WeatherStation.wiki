@@ -104,3 +104,49 @@ sudo dpkg -i firmware-brcm80211_20230210-5~bpo11+1+rpt2_all.deb
   - Enable the SPI interface
   - Enable the I2C interface
 - Once done, the Pi will likely reboot but if not reboot manually
+
+## Enable File Sharing
+
+- Install Samba using the following commands:
+
+```bash
+sudo apt update
+sudo apt install samba samba-common-bin
+```
+
+- Set the permissions for each folder to be shared:
+
+```bash
+chmod 775 /path/to/folder
+```
+
+- Edit the Samba configuration file:
+
+```bash
+sudo nano /etc/samba/smb.conf
+```
+
+- For each folder to be shared, add a section based on the following to the bottom of the configuration file:
+
+```
+[ShareName]
+   path = /path/to/folder
+   browseable = yes
+   writeable = yes
+   create mask = 0775
+   directory mask = 0775
+   public = no
+```
+
+- Replace _ShareName_ with the share name that will be seen by machines connecting to the share
+- Set a password for the username that will be used to connect to the share:
+
+```bash
+sudo smbpasswd -a <user-name>
+```
+
+- Restart Samba:
+
+```bash
+sudo systemctl restart smbd
+```
