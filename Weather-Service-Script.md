@@ -14,6 +14,7 @@ Supported command line arguments are:
 | --veml-addr           | 0x10         | VEML7700 I2C address                                              |
 | --veml-gain           | 0.25         | Gain (light sensor sensitivity)                                   |
 | --veml-integration-ms | 100          | Integration time (light collection time to produce a reading), ms |
+| --sgp-addr            | 0x59         | SGP40 I2C address                                                 |
 | --lcd-addr            | 0x27         | LCD display I2C address                                           |
 | --display-interval    | 5            | Display update interval in seconds                                |
 | --no-lcd              | -            | Suppress output to the LCD display                                |
@@ -27,6 +28,7 @@ The following endpoints are supported:
 | /api/health | Show the health of the service                                      |
 | /api/bme    | Show the latest BME280 readings captured by the background sampler  |
 | /api/veml   | Show the latest VEML770 readings captured by the background sampler |
+| /api/sgp    | Show the latest SGP40 readings captured by the background sampler   |
 
 ## LCD Display
 
@@ -36,6 +38,7 @@ By default, readings are output to the LCD display at intervals (default 5s) in 
 - Pressure
 - Humidity
 - Illuminance
+- Air quality
 
 The --no-lcd argument can be used to suppress output to the LCD.
 
@@ -83,4 +86,16 @@ Example output is:
 
 ```
 {"time_utc":"2025-11-16T09:20:50+00:00Z","gain":0.25,"integration_time_ms":100,"als":67,"white":181,"illuminance_lux":15.44}
+```
+
+### Latest SGP Sensor Readings
+
+```bash
+curl http://<pi>:8080/api/sgp
+```
+
+Example output is:
+
+```
+{"time_utc":"2025-12-06T11:07:37+00:00Z","sraw":29825,"voc_index":0,"voc_label":"Excellent","voc_rating":"*****"}
 ```
