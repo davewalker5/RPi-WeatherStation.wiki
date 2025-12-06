@@ -34,12 +34,15 @@ bus : 1
 sgp_addr : 0x59
 once : False
 
-2025-12-06T09:04:52+00:00Z  SRAW: 30756  VOC Index: 0   Excellent
-2025-12-06T09:05:54+00:00Z  SRAW: 30776  VOC Index: 39   Excellent
-2025-12-06T09:06:56+00:00Z  SRAW: 30773  VOC Index: 96   Good
+2025-12-06T10:57:26+00:00Z  SRAW: 29851  VOC Index: 0  Assessment: Excellent  Rating: *****
+2025-12-06T10:58:28+00:00Z  SRAW: 29864  VOC Index: 41  Assessment: Excellent  Rating: *****
+2025-12-06T10:59:30+00:00Z  SRAW: 29857  VOC Index: 97  Assessment: Good  Rating: ****
+2025-12-06T11:00:32+00:00Z  SRAW: 29890  VOC Index: 96  Assessment: Good  Rating: ****
+2025-12-06T11:01:34+00:00Z  SRAW: 29914  VOC Index: 97  Assessment: Good  Rating: ****
+2025-12-06T11:02:37+00:00Z  SRAW: 29923  VOC Index: 98  Assessment: Good  Rating: ****
 ```
 
-Press CTRL-C to stop.
+Quality is presented as a star-rating, from 1-5 stars. Press CTRL-C to stop.
 
 ## Querying the SQLite Database
 
@@ -52,9 +55,9 @@ sqlite3 /path/to/sqlite/db 'SELECT * FROM SGP40_READINGS ORDER BY id DESC LIMIT 
 Where "/path/to/sqlite/db" should be the path to the SQLite database where the data has been logged. The output should look similar to this:
 
 ```
-9|2025-12-06T09:10:55+00:00Z|30624|0|Excellent|1|0x59
-8|2025-12-06T09:09:00+00:00Z|30684|109|Good|1|0x59
-7|2025-12-06T09:07:58+00:00Z|30721|107|Good|1|0x59
-6|2025-12-06T09:06:56+00:00Z|30773|96|Good|1|0x59
-5|2025-12-06T09:05:54+00:00Z|30776|39|Excellent|1|0x59
+6|2025-12-06T11:02:37+00:00Z|29923|98|Good|****|1|0x59
+5|2025-12-06T11:01:34+00:00Z|29914|97|Good|****|1|0x59
+4|2025-12-06T11:00:32+00:00Z|29890|96|Good|****|1|0x59
+3|2025-12-06T10:59:30+00:00Z|29857|97|Good|****|1|0x59
+2|2025-12-06T10:58:28+00:00Z|29864|41|Excellent|*****|1|0x59
 ```
