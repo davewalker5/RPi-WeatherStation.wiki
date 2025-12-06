@@ -118,9 +118,8 @@ LCD Address      : 0x27
 Sample Interval  : 60.0
 Display Interval : 5.0
 
-2025-12-06T08:31:43+00:00Z  SRAW: 30251  VOC Index: 0   Excellent
-2025-12-06T08:31:44+00:00Z  SRAW: 30262  VOC Index: 0   Excellent
-2025-12-06T08:31:45+00:00Z  SRAW: 30274  VOC Index: 0   Excellent
-2025-12-06T08:31:46+00:00Z  SRAW: 30277  VOC Index: 0   Excellent
+2025-12-06T10:56:26+00:00Z  SRAW: 29845  VOC Index: 0  Assessment: Excellent  Rating: *****
+2025-12-06T10:56:27+00:00Z  SRAW: 29848  VOC Index: 0  Assessment: Excellent  Rating: *****
+2025-12-06T10:56:28+00:00Z  SRAW: 29850  VOC Index: 0  Assessment: Excellent  Rating: *****
 ```
 It will continue taking readings until interrupted with CTRL-C.
