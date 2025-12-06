@@ -38,7 +38,7 @@ Run the following script:
 python3 ./scripts/test-veml.sh
 ```
 
-## Read The VEML7700 Sensors
+## Sensor Read Test
 
 Run the following script:
 
@@ -72,7 +72,7 @@ ALS_CONF_0 after : 0x1800
 
 It will continue producing readings until interrupted using CTRL-C.
 
-## Test the VEML7700 Wrapper
+## VEML7700 Wrapper Test
 
 Run the following script:
 
