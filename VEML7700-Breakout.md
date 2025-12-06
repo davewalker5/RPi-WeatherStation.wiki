@@ -40,7 +40,7 @@ python3 ./scripts/test-veml.sh
 
 ### Read The VEML7700 Sensors
 
-Run the "test-veml.sh":
+Run the following script:
 
 ```bash
 python3 ./scripts/test-veml.sh
@@ -55,21 +55,26 @@ BME280 Address   : 0x76
 VEML7700 Address : 0x10
 VEML7700 Gain    : 0.25
 VEML7700 IT      : 100
+SGP40 Address    : 0x59
+LCD Address      : 0x27
+Sample Interval  : 60.0
+Display Interval : 5.0
 
 ID register: 0xC481 (expected 0xC481 or 0xD481)
 ALS_CONF_0 before: 0x0001
 ALS_CONF_0 after : 0x1800
-ALS=  316  WHITE=  474
-ALS=  342  WHITE=  520
-ALS=  343  WHITE=  521
-ALS=  259  WHITE=  391
+2025-12-06T08:19:05+00:00Z  ALS=  222  WHITE=  384
+2025-12-06T08:19:06+00:00Z  ALS=  214  WHITE=  378
+2025-12-06T08:19:07+00:00Z  ALS=  213  WHITE=  372
+2025-12-06T08:19:08+00:00Z  ALS=  208  WHITE=  368
+2025-12-06T08:19:09+00:00Z  ALS=  207  WHITE=  365
 ```
 
-It will continue reporting valuse until CTRL-C is used to interrupt it.
+It will continue producing readings until interrupted using CTRL-C.
 
 ## Test the VEML7700 Wrapper
 
-Run the "test-veml-wrapper.sh" script:
+Run the following script:
 
 ```bash
 python3 ./scripts/device-tests/test-veml.sh
@@ -84,11 +89,16 @@ BME280 Address   : 0x76
 VEML7700 Address : 0x10
 VEML7700 Gain    : 0.25
 VEML7700 IT      : 100
+SGP40 Address    : 0x59
+LCD Address      : 0x27
+Sample Interval  : 60.0
+Display Interval : 5.0
 
 ID=0xC481, CONF=0x1800
-ALS=  293  WHITE=  444  LUX≈   67.51
-ALS=  293  WHITE=  445  LUX≈   67.51
-ALS=  282  WHITE=  428  LUX≈   64.97
+2025-12-06T08:22:27+00:00Z  ALS=   97  WHITE=  174  LUX≈   22.35
+2025-12-06T08:22:28+00:00Z  ALS=   97  WHITE=  174  LUX≈   22.35
+2025-12-06T08:22:29+00:00Z  ALS=   96  WHITE=  177  LUX≈   22.12
+2025-12-06T08:22:30+00:00Z  ALS=   96  WHITE=  176  LUX≈   22.12
 ```
 
-It will continue reporting valuse until CTRL-C is used to interrupt it.
+It will continue producing readings until interrupted using CTRL-C.
