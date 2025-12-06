@@ -51,7 +51,7 @@ VEML7700 IT      : 100
 BME280 chip ID: 0x60  
 ```
 
-## Read The BME280 Sensors
+## Sensor Read Test
 
 Run the following script:
 
@@ -77,7 +77,7 @@ bme_addr : 0x76
 2025-12-03T17:35:58+00:00Z  T=24.35°C  P=1000.12 hPa  H=36.83%
 ```
 
-## Test the BME280 Wrapper
+## BME280 Wrapper Test
 
 Run the following script:
 
