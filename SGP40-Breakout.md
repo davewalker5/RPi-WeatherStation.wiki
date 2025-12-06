@@ -43,7 +43,7 @@ git clone git@github.com:davewalker5/RPi-WeatherStation.git
 Run the "test-sgp40.sh" script:
 
 ```bash
-python3 ./scripts/test-sgp40.sh
+python3 ./scripts/test-sgp.sh
 ```
 
 The output should look similar to the following:
@@ -69,7 +69,7 @@ Raw value: 65529, CRC: 10
 Run the "test-sgp40-voc.sh" script:
 
 ```bash
-python3 ./scripts/test-sgp40-voc.sh
+python3 ./scripts/test-sgp-voc.sh
 ```
 
 The output should look similar to the following:
