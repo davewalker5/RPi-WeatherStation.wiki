@@ -30,7 +30,7 @@ __Notes:__
 git clone git@github.com:davewalker5/RPi-WeatherStation.git
 ```
 
-### Chip Detection
+## Chip Detection Test
 
 Run the following script:
 
@@ -38,7 +38,7 @@ Run the following script:
 python3 ./scripts/test-veml.sh
 ```
 
-### Read The VEML7700 Sensors
+## Read The VEML7700 Sensors
 
 Run the following script:
 
