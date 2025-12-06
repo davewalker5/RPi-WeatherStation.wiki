@@ -38,9 +38,9 @@ sudo pip3 install sensirion-gas-index-algorithm
 git clone git@github.com:davewalker5/RPi-WeatherStation.git
 ```
 
-### Raw Read Test
+## Sensor Read Test
 
-Run the "test-sgp40.sh" script:
+Run the following script:
 
 ```bash
 python3 ./scripts/test-sgp.sh
@@ -64,9 +64,9 @@ Bus = 1, Address = 89 (0x59)
 Raw value: 65529, CRC: 10
 ```
 
-### VOC Index Integration
+## VOC Index Integration Test
 
-Run the "test-sgp40-voc.sh" script:
+Run the following script:
 
 ```bash
 python3 ./scripts/test-sgp-voc.sh
@@ -87,12 +87,40 @@ Sample Interval  : 60.0
 Display Interval : 5.0
 
 Bus = 1, Address = 89 (0x59)
-SRAW: 29894 | VOC Index:   0 | Excellent
-SRAW: 29893 | VOC Index:   0 | Excellent
-SRAW: 29923 | VOC Index:  78 | Excellent
-SRAW: 29921 | VOC Index:  79 | Excellent
-SRAW: 29915 | VOC Index:  80 | Good
-SRAW: 29910 | VOC Index:  81 | Good
+2025-12-06T08:31:09+00:00Z  SRAW: 30229  VOC Index:   0  Excellent
+2025-12-06T08:31:10+00:00Z  SRAW: 30226  VOC Index:   0  Excellent
+2025-12-06T08:31:11+00:00Z  SRAW: 30225  VOC Index:   0  Excellent
+2025-12-06T08:31:12+00:00Z  SRAW: 30225  VOC Index:   0  Excellent
+2025-12-06T08:31:13+00:00Z  SRAW: 30230  VOC Index:   0  Excellent
 ```
 
+It will continue taking readings until interrupted with CTRL-C.
+
+## SGP40 Wrapper Tests
+
+Run the following script:
+
+```bash
+python3 ./scripts/test-sgp-wrapper.sh
+```
+
+The output should look similar to the following:
+
+```
+PYTHONPATH       : RPi-WeatherStation/src:RPi-WeatherStation/testsRPi-WeatherStation/tests
+I2C Bus Number   : 1
+BME280 Address   : 0x76
+VEML7700 Address : 0x10
+VEML7700 Gain    : 0.25
+VEML7700 IT      : 100
+SGP40 Address    : 0x59
+LCD Address      : 0x27
+Sample Interval  : 60.0
+Display Interval : 5.0
+
+2025-12-06T08:31:43+00:00Z  SRAW: 30251  VOC Index: 0   Excellent
+2025-12-06T08:31:44+00:00Z  SRAW: 30262  VOC Index: 0   Excellent
+2025-12-06T08:31:45+00:00Z  SRAW: 30274  VOC Index: 0   Excellent
+2025-12-06T08:31:46+00:00Z  SRAW: 30277  VOC Index: 0   Excellent
+```
 It will continue taking readings until interrupted with CTRL-C.
