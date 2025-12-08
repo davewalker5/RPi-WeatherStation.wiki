@@ -4,7 +4,11 @@
 
 The Dashboard application provides a simple automatically refreshing display of the sensor readings from the Weather Service running on the Raspberry Pi.
 
-It's intended to be run on another machine on the same network as the Pi, though in principle it could be run on the Pi itself.
+It's intended to be run:
+
+1. As a daemon on the Pi
+2. Interactively on the Pi
+3. On another machine on the same network as the Pi
 
 ## Configuration
 
@@ -24,9 +28,12 @@ These should be updated as required.
 
 ## Running the Dashboard
 
-To run the dashboard, run the following script from the Weather Station repository:
+First, make sure the weather service is running on the Pi - either interactively or as a daemon.
+
+Then run the following scripts from the Weather Station repository:
 
 ```bash
+./scripts/make-venv.sh
 ./scripts/run-dashboard.sh
 ```
 
