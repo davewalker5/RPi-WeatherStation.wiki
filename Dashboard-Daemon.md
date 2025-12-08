@@ -21,7 +21,8 @@ The Dashboard can be run as a daemon using systemd. To configure the daemon:
 /etc/systemd/system
 ```
 
-- Run the following commands to load the service definition, start the service and check its status:
+- Make sure the weather service is running on the Pi
+- Then run the following commands to load the service definition, start the service and check its status:
 
 ```bash
 sudo systemctl daemon-reload
