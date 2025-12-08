@@ -1,6 +1,6 @@
 ## Overview
 
-![Dashboard](https://github.com/davewalker5/RPi-WeatherStation/blob/main/diagrams/dashboard.png)
+<img src="https://github.com/davewalker5/RPi-WeatherStation/blob/main/diagrams/dashboard.png" width="600" alt="Dashboard"/>
 
 The Dashboard application provides a simple automatically refreshing display of the sensor readings from the Weather Service running on the Raspberry Pi.
 
