@@ -2,7 +2,7 @@
 
 This project uses the following temperature, humidity and pressure sensor:
 
-> Hailege SGP40 CO2 eCO2 TVOC Carbon Dioxide Sensor Formaldehyde Air Quality Monitoring Sensor
+> Hailege SGP40 Air Quality Monitoring Sensor
 
 ## Wiring
 
