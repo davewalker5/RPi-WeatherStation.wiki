@@ -34,7 +34,7 @@ __Notes:__
 git clone git@github.com:davewalker5/RPi-WeatherStation.git
 ```
 
-### Run the Test Script
+### Run the One-Shot Test Script
 
 Run the following script:
 
@@ -50,3 +50,45 @@ Raspberry Pi!
 ```
 
 This will be displayed for a few seconds then the display will clear.
+
+### Run the Looping Test Script
+
+
+Run the following script:
+
+```bash
+python3 ./scripts/test-lcd-loop.sh
+```
+
+The display should show the following:
+
+```
+Count: 0
+Pi Weather Stn
+```
+
+The counter will increment at 1 second intervals until interrupted using CTRL-C. At the same time, the output to the terminal window will look something like this:
+
+```
+PYTHONPATH       : /home/dave/Development/Projects/RPi-WeatherStation/src:/home/dave/Development/Projects/RPi-WeatherStation/tests
+I2C Bus Number   : 1
+BME280 Address   : 0x76
+VEML7700 Address : 0x10
+VEML7700 Gain    : 0.25
+VEML7700 IT      : 100
+SGP40 Address    : 0x59
+LCD Address      : 0x27
+Sample Interval  : 60.0
+Display Interval : 5.0
+
+0: Line 1: Status True after 1 attempt(s)
+0: Line 2: Status True after 1 attempt(s)
+1: Line 1: Status True after 1 attempt(s)
+1: Line 2: Status True after 1 attempt(s)
+2: Line 1: Status True after 1 attempt(s)
+2: Line 2: Status True after 1 attempt(s)
+```
+
+This indicates the count, the LCD display line number, whether the write to the LCD was successful and how many sttempts were needed to write to the display. If more than 1 attempt was required, that indicates an error occurred and retries were needed.
+
+Leave it running for a few minutes to make sure the display doesn't begin showing gibberish.
