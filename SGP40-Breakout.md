@@ -6,7 +6,7 @@ This project uses the following temperature, humidity and pressure sensor:
 
 ## Wiring
 
-The following connections should be made between the BME280 breakout board and the GPIO header on the Rasberry Pi:
+The following connections should be made between the SGP40 breakout board and the GPIO header on the Rasberry Pi:
 
 | SGP40 | GPIO Pin Number | GPIO Pin Description | Jumper Colour |
 | ----- | --------------- | -------------------- | ------------- |
@@ -23,7 +23,7 @@ __Notes:__
 
 - Follow the instructions in the "Install I2C and SQLite" section
 - Complete the installation and wiring instructions, outlined above
-- Follow the instructions in the "Configuration Script" section to set the bus number and the BME280 address
+- Follow the instructions in the "Configuration Script" section to set the bus number and the SGP40 address
 - Install the sensiron VOC index globally:
 
 ```bash
