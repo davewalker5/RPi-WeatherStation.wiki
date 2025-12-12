@@ -1,10 +1,10 @@
 ## Overview
 
-<img src="https://github.com/davewalker5/RPi-WeatherStation/blob/main/diagrams/dashboard.png" width="600" alt="Dashboard"/>
+<img src="https://github.com/davewalker5/RPi-WeatherStation/blob/main/diagrams/graphical-dashboard.png" width="800" alt="Dashboard"/>
 
 The Dashboard application provides a simple automatically refreshing display of the sensor readings from the Weather Service running on the Raspberry Pi.
 
-It's intended to be run:
+It's can be run:
 
 1. As a daemon on the Pi
 2. Interactively on the Pi
@@ -52,4 +52,12 @@ Press CTRL+C to quit
  * Debugger PIN: 131-376-688
 ```
 
-To view the dashboard, open the URL indicated in the "running on" output, above, in a browser. You should see a page similar to the one in the screenshot, above. The page will refresh automatically every 60 seconds.
+Two versions of the dashboard are provided - a simple text based version and a graphical version, shown in the screenshot at the top of this page. They are accessed at the following URLs:
+
+| URL | Dashboard |
+| --- | --- |
+| http://_host_:_port_ | Graphical dashboard |
+| http://_host_:_port_/graphical | Graphical dashboard |
+| http://_host_:_port_/simple | Text-based dashboard |
+
+To view the dashboard, open one of these URLs, replacing the host and port with the values indicated in the "running on" output, above. You should see the dashboard page. The page will refresh automatically every 60 seconds.
