@@ -30,12 +30,15 @@ The output from the script should look similar to the following:
 ```
 BME-LOGGER.PY
 
-db : /home/dave/Development/Projects/RPi-WeatherStation/data/weather.db
-retention : 43200
+db : /path/to/weather.db
+retention : 0
 interval : 60.0
-bus : 0
+bus : 1
+mux_addr : 0x70
 bme_addr : 0x76
+bme_channel : 5
 once : False
+
 
 2025-11-16T09:29:38+00:00Z  T=21.12°C  P=1006.58 hPa  H=53.87%
 2025-11-16T09:30:39+00:00Z  T=21.07°C  P=1006.59 hPa  H=53.91%
