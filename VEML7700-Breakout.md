@@ -34,7 +34,7 @@ git clone git@github.com:davewalker5/RPi-WeatherStation.git
 Run the following script:
 
 ```bash
-python3 ./scripts/test-veml.sh
+./scripts/device-tests/test-veml.sh
 ```
 
 ## Sensor Read Test
@@ -42,22 +42,13 @@ python3 ./scripts/test-veml.sh
 Run the following script:
 
 ```bash
-python3 ./scripts/test-veml.sh
+./scripts/device-tests/test-veml.sh
 ```
 
 The output should look similar to the following:
 
 ```
 PYTHONPATH       : RPi-WeatherStation/src:RPi-WeatherStation/tests
-I2C Bus Number   : 1
-BME280 Address   : 0x76
-VEML7700 Address : 0x10
-VEML7700 Gain    : 0.25
-VEML7700 IT      : 100
-SGP40 Address    : 0x59
-LCD Address      : 0x27
-Sample Interval  : 60.0
-Display Interval : 5.0
 
 ID register: 0xC481 (expected 0xC481 or 0xD481)
 ALS_CONF_0 before: 0x0001
@@ -76,22 +67,13 @@ It will continue producing readings until interrupted using CTRL-C.
 Run the following script:
 
 ```bash
-python3 ./scripts/device-tests/test-veml.sh
+./scripts/device-tests/test-veml-wrapper.sh
 ```
 
 The output should look similar to the following:
 
 ```
 PYTHONPATH       : RPi-WeatherStation/src:RPi-WeatherStation/tests
-I2C Bus Number   : 1
-BME280 Address   : 0x76
-VEML7700 Address : 0x10
-VEML7700 Gain    : 0.25
-VEML7700 IT      : 100
-SGP40 Address    : 0x59
-LCD Address      : 0x27
-Sample Interval  : 60.0
-Display Interval : 5.0
 
 ID=0xC481, CONF=0x1800
 2025-12-06T08:22:27+00:00Z  ALS=   97  WHITE=  174  LUX≈   22.35
