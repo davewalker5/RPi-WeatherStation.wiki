@@ -11,7 +11,9 @@ Supported command line arguments are:
 | --retention           | 0            | Data retention period in minutes, 0 to keep data indefinitely     |
 | --interval            | 60           | Sampling interval in seconds                                      |
 | --bus                 | 0            | I2C bus number                                                    |
+| --mux-addr            | 0x70         | Multiplexer address                                               |
 | --veml-addr           | 0x10         | VEML7700 I2C address                                              |
+| --veml-channel        | 6            | VEML7700 multiplexer channel                                      |
 | --veml-gain           | 0.25         | Gain (light sensor sensitivity)                                   |
 | --veml-integration-ms | 100          | Integration time (light collection time to produce a reading), ms |
 
@@ -30,11 +32,13 @@ The output from the script should look similar to the following:
 ```
 VEML-LOGGER.PY
 
-db : /home/dave/Development/Projects/RPi-WeatherStation/data/weather.db
-retention : 43200
+db : /path/to/weather.db
+retention : 0
 interval : 60.0
-bus : 0
+bus : 1
+mux_addr : 0x70
 veml_addr : 0x10
+veml_channel : 6
 veml_gain : 0.25
 veml_integration_ms : 100
 once : False
