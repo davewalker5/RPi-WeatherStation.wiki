@@ -4,13 +4,15 @@ The SGP Logger is a Python script that reads the SGP40 sensors at 1 second inter
 
 Supported command line arguments are:
 
-| Argument    | Default      | Description                                                   |
-| ----------- | ------------ | ------------------------------------------------------------- |
-| --db        | ./weather.db | Path to the SQLite database                                   |
-| --retention | 0            | Data retention period in minutes, 0 to keep data indefinitely |
-| --interval  | 60           | Reporting interval in seconds                                 |
-| --bus       | 0            | I2C bus number                                                |
-| --sgp-addr  | 59           | SGP40 I2C address                                             |
+| Argument      | Default      | Description                                                   |
+| ------------- | ------------ | ------------------------------------------------------------- |
+| --db          | ./weather.db | Path to the SQLite database                                   |
+| --retention   | 0            | Data retention period in minutes, 0 to keep data indefinitely |
+| --interval    | 60           | Reporting interval in seconds                                 |
+| --bus         | 0            | I2C bus number                                                |
+| --mux-addr    | 0x70         | Multiplexer address                                           |
+| --sgp-addr    | 59           | SGP40 I2C address                                             |
+| --sgp-channel | 7            | BME280 multiplexer channel                                    |
 
 If the --once command line argument is specified, the script will take one reading, write it to the database, report it and exit. Otherwise, it will enter a loop until interrupted.
 
@@ -27,11 +29,13 @@ The output from the script should look similar to the following:
 ```
 SGP-LOGGER.PY
 
-db : /home/dave/Development/Projects/RPi-WeatherStation/data/weather.db
-retention : 43200
+db : /path/to/weather.db
+retention : 0
 interval : 60
 bus : 1
+mux_addr : 0x70
 sgp_addr : 0x59
+sgp_channel : 7
 once : False
 
 2025-12-06T10:57:26+00:00Z  SRAW: 29851  VOC Index: 0  Assessment: Excellent  Rating: *****
