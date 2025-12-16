@@ -12,7 +12,7 @@ Supported command line arguments are:
 | --bus         | 0            | I2C bus number                                                |
 | --mux-addr    | 0x70         | Multiplexer address                                           |
 | --sgp-addr    | 59           | SGP40 I2C address                                             |
-| --sgp-channel | 7            | BME280 multiplexer channel                                    |
+| --sgp-channel | 7            | SGP40 multiplexer channel                                     |
 
 If the --once command line argument is specified, the script will take one reading, write it to the database, report it and exit. Otherwise, it will enter a loop until interrupted.
 
