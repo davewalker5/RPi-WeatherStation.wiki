@@ -39,7 +39,7 @@ git clone git@github.com:davewalker5/RPi-WeatherStation.git
 Run the following script:
 
 ```bash
-python3 ./scripts/test-lcd.sh
+./scripts/device-tests/test-lcd.sh
 ```
 
 The display should show the following:
@@ -57,7 +57,7 @@ This will be displayed for a few seconds then the display will clear.
 Run the following script:
 
 ```bash
-python3 ./scripts/test-lcd-loop.sh
+./scripts/device-tests/test-lcd-loop.sh
 ```
 
 The display should show the following:
@@ -70,16 +70,7 @@ Pi Weather Stn
 The counter will increment at 1 second intervals until interrupted using CTRL-C. At the same time, the output to the terminal window will look something like this:
 
 ```
-PYTHONPATH       : /home/dave/Development/Projects/RPi-WeatherStation/src:/home/dave/Development/Projects/RPi-WeatherStation/tests
-I2C Bus Number   : 1
-BME280 Address   : 0x76
-VEML7700 Address : 0x10
-VEML7700 Gain    : 0.25
-VEML7700 IT      : 100
-SGP40 Address    : 0x59
-LCD Address      : 0x27
-Sample Interval  : 60.0
-Display Interval : 5.0
+PYTHONPATH       : RPi-WeatherStation/src:RPi-WeatherStation/tests
 
 0: Line 1: Status True after 1 attempt(s)
 0: Line 2: Status True after 1 attempt(s)
