@@ -7,24 +7,7 @@ Supported command line arguments are:
 | Argument              | Default      | Description                                                       |
 | --------------------- | ------------ | ----------------------------------------------------------------- |
 | --db                  | ./weather.db | Path to the SQLite database                                       |
-| --retention           | 0            | Data retention period in minutes, 0 to keep data indefinitely     |
-| --sample-interval     | 60           | Sampling interval in seconds                                      |
-| --bus                 | 0            | I2C bus number                                                    |
-| --mux-addr            | 0x70         | Multiplexer address                                               |
-| --bme-addr            | 0x76         | BME280 I2C address                                                |
-| --bme-channel         | 5            | BME280 multiplexer channel                                        |
-| --veml-addr           | 0x10         | VEML7700 I2C address                                              |
-| --veml-channel        | 6            | VEML7700 multiplexer channel                                      |
-| --veml-gain           | 0.25         | Gain (light sensor sensitivity)                                   |
-| --veml-integration-ms | 100          | Integration time (light collection time to produce a reading), ms |
-| --sgp-addr            | 0x59         | SGP40 I2C address                                                 |
-| --sgp-channel         | 7            | SGP40 multiplexer channel                                         |
-| --lcd-addr            | 0x27         | LCD display I2C address                                           |
-| --lcd-channel         | 4            | LCD multiplexer channel                                           |
-| --display-interval    | 5            | Display update interval in seconds                                |
 | --no-lcd              | -            | Suppress output to the LCD display                                |
-| --host                | 0.0.0.0      | Bind address for the service. 0.0.0.0 exposes it on the LAN       |
-| --port                | 8080         | Port to listen on                                                 |
 
 The following endpoints are supported:
 
