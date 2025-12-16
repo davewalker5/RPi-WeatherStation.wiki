@@ -42,22 +42,13 @@ git clone git@github.com:davewalker5/RPi-WeatherStation.git
 Run the following script:
 
 ```bash
-python3 ./scripts/test-sgp.sh
+./scripts/device-tests/test-sgp.sh
 ```
 
 The output should look similar to the following:
 
 ```
 PYTHONPATH       : RPi-WeatherStation/src:RPi-WeatherStation/tests
-I2C Bus Number   : 1
-BME280 Address   : 0x76
-VEML7700 Address : 0x10
-VEML7700 Gain    : 0.25
-VEML7700 IT      : 100
-SGP40 Address    : 0x59
-LCD Address      : 0x27
-Sample Interval  : 60.0
-Display Interval : 5.0
 
 Bus = 1, Address = 89 (0x59)
 Raw value: 65529, CRC: 10
@@ -68,22 +59,13 @@ Raw value: 65529, CRC: 10
 Run the following script:
 
 ```bash
-python3 ./scripts/test-sgp-voc.sh
+./scripts/device-tests/test-sgp-voc.sh
 ```
 
 The output should look similar to the following:
 
 ```
 PYTHONPATH       : RPi-WeatherStation/src:RPi-WeatherStation/testsRPi-WeatherStation/tests
-I2C Bus Number   : 1
-BME280 Address   : 0x76
-VEML7700 Address : 0x10
-VEML7700 Gain    : 0.25
-VEML7700 IT      : 100
-SGP40 Address    : 0x59
-LCD Address      : 0x27
-Sample Interval  : 60.0
-Display Interval : 5.0
 
 Bus = 1, Address = 89 (0x59)
 2025-12-06T08:31:09+00:00Z  SRAW: 30229  VOC Index:   0  Excellent
@@ -100,25 +82,17 @@ It will continue taking readings until interrupted with CTRL-C.
 Run the following script:
 
 ```bash
-python3 ./scripts/test-sgp-wrapper.sh
+./scripts/device-tests/test-sgp-wrapper.sh
 ```
 
 The output should look similar to the following:
 
 ```
 PYTHONPATH       : RPi-WeatherStation/src:RPi-WeatherStation/testsRPi-WeatherStation/tests
-I2C Bus Number   : 1
-BME280 Address   : 0x76
-VEML7700 Address : 0x10
-VEML7700 Gain    : 0.25
-VEML7700 IT      : 100
-SGP40 Address    : 0x59
-LCD Address      : 0x27
-Sample Interval  : 60.0
-Display Interval : 5.0
 
 2025-12-06T10:56:26+00:00Z  SRAW: 29845  VOC Index: 0  Assessment: Excellent  Rating: *****
 2025-12-06T10:56:27+00:00Z  SRAW: 29848  VOC Index: 0  Assessment: Excellent  Rating: *****
 2025-12-06T10:56:28+00:00Z  SRAW: 29850  VOC Index: 0  Assessment: Excellent  Rating: *****
 ```
+
 It will continue taking readings until interrupted with CTRL-C.
