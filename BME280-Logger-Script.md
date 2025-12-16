@@ -5,13 +5,15 @@ The BME Logger is a Python script that reads the BME280 sensors at specified int
 
 Supported command line arguments are:
 
-| Argument    | Default      | Description                                                   |
-| ----------- | ------------ | ------------------------------------------------------------- |
-| --db        | ./weather.db | Path to the SQLite database                                   |
-| --retention | 0            | Data retention period in minutes, 0 to keep data indefinitely |
-| --interval  | 60           | Sampling interval in seconds                                  |
-| --bus       | 0            | I2C bus number                                                |
-| --bme-addr  | 0x76         | BME280 I2C address                                            |
+| Argument      | Default      | Description                                                   |
+| ------------- | ------------ | ------------------------------------------------------------- |
+| --db          | ./weather.db | Path to the SQLite database                                   |
+| --retention   | 0            | Data retention period in minutes, 0 to keep data indefinitely |
+| --interval    | 60           | Sampling interval in seconds                                  |
+| --bus         | 0            | I2C bus number                                                |
+| --mux-addr    | 0x70         | Multiplexer address                                           |
+| --bme-addr    | 0x76         | BME280 I2C address                                            |
+| --bme-channel | 5            | BME280 multiplexer channel                                    |
 
 If the --once command line argument is specified, the script will take one reading, write it to the database, report it and exit. Otherwise, it will enter a loop until interrupted.
 
@@ -28,12 +30,15 @@ The output from the script should look similar to the following:
 ```
 BME-LOGGER.PY
 
-db : /home/dave/Development/Projects/RPi-WeatherStation/data/weather.db
-retention : 43200
+db : /path/to/weather.db
+retention : 0
 interval : 60.0
-bus : 0
+bus : 1
+mux_addr : 0x70
 bme_addr : 0x76
+bme_channel : 5
 once : False
+
 
 2025-11-16T09:29:38+00:00Z  T=21.12°C  P=1006.58 hPa  H=53.87%
 2025-11-16T09:30:39+00:00Z  T=21.07°C  P=1006.59 hPa  H=53.91%
