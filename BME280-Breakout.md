@@ -34,18 +34,13 @@ git clone git@github.com:davewalker5/RPi-WeatherStation.git
 Run the following script:
 
 ```bash
-python3 ./scripts/test-bme.sh
+./scripts/device-tests/test-bme.sh
 ```
 
 The output from the above command should look similar to the following:
 
 ```
 PYTHONPATH       : RPi-WeatherStation/src:RPi-WeatherStation/tests
-I2C Bus Number   : 1
-BME280 Address   : 0x76
-VEML7700 Address : 0x10
-VEML7700 Gain    : 0.25
-VEML7700 IT      : 100
 
 BME280 chip ID: 0x60  
 ```
@@ -55,23 +50,15 @@ BME280 chip ID: 0x60
 Run the following script:
 
 ```bash
-python3 ./scripts/read-bme.sh
+./scripts/device-tests/read-bme.sh
 ```
 
 The output should look similar to the following:
 
 ```
 PYTHONPATH       : RPi-WeatherStation/src:RPi-WeatherStation/tests
-I2C Bus Number   : 1
-BME280 Address   : 0x76
-VEML7700 Address : 0x10
-VEML7700 Gain    : 0.25
-VEML7700 IT      : 100
 
 READ-BME.PY
-
-bus : 1                                                  
-bme_addr : 0x76
                                                        
 2025-12-03T17:35:58+00:00Z  T=24.35°C  P=1000.12 hPa  H=36.83%
 ```
@@ -81,22 +68,13 @@ bme_addr : 0x76
 Run the following script:
 
 ```bash
-python3 ./scripts/read-bme.sh
+./scripts/device-tests/test-bme-wrapper.sh
 ```
 
 The output should look similar to the following:
 
 ```
 PYTHONPATH       : RPi-WeatherStation/src:RPi-WeatherStation/tests
-I2C Bus Number   : 1
-BME280 Address   : 0x76
-VEML7700 Address : 0x10
-VEML7700 Gain    : 0.25
-VEML7700 IT      : 100
-SGP40 Address    : 0x59
-LCD Address      : 0x27
-Sample Interval  : 60.0
-Display Interval : 5.0
 
 2025-12-06T08:17:58+00:00Z T=20.28°C  P=986.77 hPa  H=41.38%
 2025-12-06T08:17:59+00:00Z T=20.29°C  P=986.92 hPa  H=41.40%
