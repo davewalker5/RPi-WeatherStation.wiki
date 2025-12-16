@@ -5,19 +5,10 @@ The VEML Logger is a Python script that reads the VEML7700 sensors at specified 
 
 Supported command line arguments are:
 
-| Argument              | Default      | Description                                                       |
-| --------------------- | ------------ | ----------------------------------------------------------------- |
-| --db                  | ./weather.db | Path to the SQLite database                                       |
-| --retention           | 0            | Data retention period in minutes, 0 to keep data indefinitely     |
-| --interval            | 60           | Sampling interval in seconds                                      |
-| --bus                 | 0            | I2C bus number                                                    |
-| --mux-addr            | 0x70         | Multiplexer address                                               |
-| --veml-addr           | 0x10         | VEML7700 I2C address                                              |
-| --veml-channel        | 6            | VEML7700 multiplexer channel                                      |
-| --veml-gain           | 0.25         | Gain (light sensor sensitivity)                                   |
-| --veml-integration-ms | 100          | Integration time (light collection time to produce a reading), ms |
-
-If the --once command line argument is specified, the script will take one reading, write it to the database, report it and exit. Otherwise, it will enter a loop until interrupted.
+| Argument | Default      | Description                                     |
+| -------- | ------------ | ----------------------------------------------- |
+| --db     | ./weather.db | Path to the SQLite database                     |
+| --once   |              | Read and report sensor readings once, then exit |
 
 ## Running the Script
 
@@ -33,14 +24,6 @@ The output from the script should look similar to the following:
 VEML-LOGGER.PY
 
 db : /path/to/weather.db
-retention : 0
-interval : 60.0
-bus : 1
-mux_addr : 0x70
-veml_addr : 0x10
-veml_channel : 6
-veml_gain : 0.25
-veml_integration_ms : 100
 once : False
 
 2025-11-16T09:25:53+00:00Z  Gain=0.25  Integration Time=100 ms  ALS=74  White=222  Illuminance=17.05 lux
