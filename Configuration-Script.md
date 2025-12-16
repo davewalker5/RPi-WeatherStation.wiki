@@ -1,3 +1,5 @@
+## Overview
+
 The "config.sh" script in the scripts folder sets the environment required to run the Python scripts, as follows:
 
 
@@ -10,7 +12,7 @@ The "config.sh" script in the scripts folder sets the environment required to ru
 | BME_ADDR              | 0x76      | BME280 address                      | [BME280 Breakout](https://github.com/davewalker5/RPi-WeatherStation/wiki/BME280-Breakout)               |
 | BME_CHANNEL           | 5         | BME280 multiplexer channel          | [BME280 Breakout](https://github.com/davewalker5/RPi-WeatherStation/wiki/BME280-Breakout)               |
 | VEML_ADDR             | 0x10      | VEML7700 address                    | [VEML7700 Breakout](https://github.com/davewalker5/RPi-WeatherStation/wiki/VEML7700-Breakout)           |
-| VEML_CHANNEL          | 6         | VEML7700 multiplexer channel        | VEML7700 Breakout](https://github.com/davewalker5/RPi-WeatherStation/wiki/VEML7700-Breakout)           |
+| VEML_CHANNEL          | 6         | VEML7700 multiplexer channel        | [VEML7700 Breakout](https://github.com/davewalker5/RPi-WeatherStation/wiki/VEML7700-Breakout)           |
 | VEML_GAIN             | 0.25      | Gain (light sensor sensitivity)     | [VEML Logger Script](https://github.com/davewalker5/RPi-WeatherStation/wiki/VEML7700-Logger-Script)     |
 | VEML_INTEGRATION_TIME | 100       | Integration time, ms                | [VEML Logger Script](https://github.com/davewalker5/RPi-WeatherStation/wiki/VEML7700-Logger-Script)     |
 | SGP_ADDR              | 0x59      | SGP40 address                       | [SGP40 Breakout](https://github.com/davewalker5/RPi-WeatherStation/wiki/SGP40-Breakout)                 |
