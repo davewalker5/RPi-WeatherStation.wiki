@@ -1,108 +1,61 @@
+
 ## Overview
 
-This project uses the following temperature, humidity and pressure sensor:
+The BME Logger is a Python script that reads the BME280 sensors at specified intervals, reports the results to the terminal window running the application and writes them to a SQLite database.
 
-> sb components BME280 I2C Temperature Humidity Pressure Sensor Breakout 3.3V
+Supported command line arguments are:
 
-## Wiring
+| Argument      | Default      | Description                                                   |
+| ------------- | ------------ | ------------------------------------------------------------- |
+| --db          | ./weather.db | Path to the SQLite database                                   |
+| --retention   | 0            | Data retention period in minutes, 0 to keep data indefinitely |
+| --interval    | 60           | Sampling interval in seconds                                  |
+| --bus         | 0            | I2C bus number                                                |
+| --mux-addr    | 0x70         | Multiplexer address                                           |
+| --bme-addr    | 0x76         | BME280 I2C address                                            |
+| --bme-channel | 5            | BME280 multiplexer channel                                    |
 
-The following connections should be made between the BME280 breakout board and the GPIO header on the Rasberry Pi:
+If the --once command line argument is specified, the script will take one reading, write it to the database, report it and exit. Otherwise, it will enter a loop until interrupted.
 
-| BME280 | GPIO Pin Number | GPIO Pin Description |
-| ------ | --------------- | -------------------- |
-| 3V3    | 1               | 3V3 Power            |
-| SDA    | 3               | SDA I2C              |
-| SCL    | 5               | SCL I2C              |
-| GND    | 9               | Ground               |
+## Running the Script
 
-__Notes:__
-1. The above is correct for a Waveshare Raspberry Pi Zero WH but should be checked against the pin-out for the model being used
-
-## Installing and Testing the BME280
-
-- Follow the instructions in the "Install I2C and SQLite" section
-- Complete the installation and wiring instructions, outlined above
-- Follow the instructions in the "Configuration Script" section to set the bus number and the BME280 address
-- Clone the RPi-WeatherStation repository:
+To run the script, first update the configuration per the instructions under "Configuration Script", then open a terminal window, cd to the working copy of the project and run the following command:
 
 ```bash
-git clone git@github.com:davewalker5/RPi-WeatherStation.git
+./scripts/run-bme-logger.sh
 ```
 
-## Chip Detection Test
-
-Run the following script:
-
-```bash
-python3 ./scripts/test-bme.sh
-```
-
-The output from the above command should look similar to the following:
+The output from the script should look similar to the following:
 
 ```
-PYTHONPATH       : RPi-WeatherStation/src:RPi-WeatherStation/tests
-I2C Bus Number   : 1
-BME280 Address   : 0x76
-VEML7700 Address : 0x10
-VEML7700 Gain    : 0.25
-VEML7700 IT      : 100
+BME-LOGGER.PY
 
-BME280 chip ID: 0x60  
-```
-
-## Sensor Read Test
-
-Run the following script:
-
-```bash
-python3 ./scripts/read-bme.sh
-```
-
-The output should look similar to the following:
-
-```
-PYTHONPATH       : RPi-WeatherStation/src:RPi-WeatherStation/tests
-I2C Bus Number   : 1
-BME280 Address   : 0x76
-VEML7700 Address : 0x10
-VEML7700 Gain    : 0.25
-VEML7700 IT      : 100
-
-READ-BME.PY
-
-bus : 1                                                  
+db : /home/dave/Development/Projects/RPi-WeatherStation/data/weather.db
+retention : 43200
+interval : 60.0
+bus : 0
 bme_addr : 0x76
-                                                       
-2025-12-03T17:35:58+00:00Z  T=24.35°C  P=1000.12 hPa  H=36.83%
+once : False
+
+2025-11-16T09:29:38+00:00Z  T=21.12°C  P=1006.58 hPa  H=53.87%
+2025-11-16T09:30:39+00:00Z  T=21.07°C  P=1006.59 hPa  H=53.91%
+2025-11-16T09:31:39+00:00Z  T=21.07°C  P=1006.61 hPa  H=54.03%
 ```
 
-## BME280 Wrapper Test
+Press CTRL-C to stop.
 
-Run the following script:
+## Querying the SQLite Database
+
+To list readings that have been written to the database on the terminal, use the following:
 
 ```bash
-python3 ./scripts/read-bme.sh
+sqlite3 /path/to/sqlite/db 'SELECT * FROM BME280_READINGS ORDER BY id DESC LIMIT 5;'
 ```
 
-The output should look similar to the following:
+Where "/path/to/sqlite/db" should be the path to the SQLite database where the data has been logged. The output should look similar to this:
 
 ```
-PYTHONPATH       : RPi-WeatherStation/src:RPi-WeatherStation/tests
-I2C Bus Number   : 1
-BME280 Address   : 0x76
-VEML7700 Address : 0x10
-VEML7700 Gain    : 0.25
-VEML7700 IT      : 100
-SGP40 Address    : 0x59
-LCD Address      : 0x27
-Sample Interval  : 60.0
-Display Interval : 5.0
-
-2025-12-06T08:17:58+00:00Z T=20.28°C  P=986.77 hPa  H=41.38%
-2025-12-06T08:17:59+00:00Z T=20.29°C  P=986.92 hPa  H=41.40%
-2025-12-06T08:18:00+00:00Z T=20.29°C  P=986.81 hPa  H=41.40%
-2025-12-06T08:18:01+00:00Z T=20.28°C  P=986.83 hPa  H=41.38%
-2025-12-06T08:18:02+00:00Z T=20.29°C  P=986.81 hPa  H=41.41%
+38|2025-10-01T07:56:41Z|22.33|997.315234375|51.8212890625|0|0x76
+37|2025-10-01T07:55:41Z|22.36|997.3|52.1435546875|0|0x76
+36|2025-10-01T07:54:40Z|22.34|997.32296875|52.1533203125|0|0x76
 ```
-
-It will continue producing readings until interrupted using CTRL-C.
