@@ -22,7 +22,7 @@ __Notes:__
 
 - Follow the instructions in the "Install I2C and SQLite" section
 - Complete the installation and wiring instructions, outlined above
-- Follow the instructions in the "Configuration Script" section to set the bus number and the SGP40 address
+- Update the configuration per the "Application Settings" section to set the bus number, the SGP40 address and the channel
 - Install the sensiron VOC index globally:
 
 ```bash
