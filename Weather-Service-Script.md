@@ -4,19 +4,33 @@ The Weather Service is a Python script that presents a simple web service that c
 
 Supported command line arguments are:
 
-| Argument              | Default      | Description                                                       |
-| --------------------- | ------------ | ----------------------------------------------------------------- |
-| --db                  | ./weather.db | Path to the SQLite database                                       |
-| --no-lcd              | -            | Suppress output to the LCD display                                |
+| Argument | Default      | Description                        |
+| -------- | ------------ | ---------------------------------- |
+| --db     | ./weather.db | Path to the SQLite database        |
+| --no-lcd | -            | Suppress output to the LCD display |
 
 The following endpoints are supported:
 
-| Endpoint    | Description                                                         |
-| ----------- | ------------------------------------------------------------------- |
-| /api/health | Show the health of the service                                      |
-| /api/bme    | Show the latest BME280 readings captured by the background sampler  |
-| /api/veml   | Show the latest VEML770 readings captured by the background sampler |
-| /api/sgp    | Show the latest SGP40 readings captured by the background sampler   |
+| Endpoint         | Description                                                         |
+| ---------------- | ------------------------------------------------------------------- |
+| /api/health      | Show the health of the service                                      |
+| /api/bme/latest  | Show the latest BME280 readings captured by the background sampler  |
+| /api/bme/off     | Stop collecting BME280 readings                                     |
+| /api/bme/on      | Re-start collecting BME280 readings                                 |
+| /api/veml/latest | Show the latest VEML770 readings captured by the background sampler |
+| /api/veml/off    | Stop collecting VEML7700 readings                                   |
+| /api/veml/on     | Re-start collecting VEML7700 readings                               |
+| /api/sgp/latest  | Show the latest SGP40 readings captured by the background sampler   |
+| /api/sgp/off     | Stop collecting SGP40 readings                                      |
+| /api/sgp/on      | Re-start collecting SGP40 readings                                  |
+| /api/lcd/off     | Stop displaying readings on the LCD display                         |
+| /api/lcd/on      | Re-start displaying readings on the LCD display                     |
+
+_Notes:_
+1. The "off" and "on" endpoints only affect devices that were connected to the Pi when the weather station service was started. They don't support "hot-plugging" of devices after the service has started
+2. When a sensor is turned back on, it won't report a reading until the next sampling interval
+3. When the LCD is turned back on, it will only display a reading at the next display interval
+4. If --no-lcd is specified when starting the service, the LCD's "on" endpoint can't be used to subsequently switch it on without restarting the service
 
 ## LCD Display
 
@@ -55,7 +69,7 @@ Example output is:
 ### Latest BME280 Sensor Readings
 
 ```bash
-curl http://<pi>:8080/api/bme
+curl http://<pi>:8080/api/bme/latest
 ```
 
 Example output is:
@@ -67,7 +81,7 @@ Example output is:
 ### Latest VEML7700 Sensor Readings
 
 ```bash
-curl http://<pi>:8080/api/veml
+curl http://<pi>:8080/api/veml/latest
 ```
 
 Example output is:
@@ -79,11 +93,19 @@ Example output is:
 ### Latest SGP Sensor Readings
 
 ```bash
-curl http://<pi>:8080/api/sgp
+curl http://<pi>:8080/api/sgp/latest
 ```
 
 Example output is:
 
 ```
 {"time_utc":"2025-12-06T11:07:37+00:00Z","sraw":29825,"voc_index":0,"voc_label":"Excellent","voc_rating":"*****"}
+```
+
+### Device Control
+
+To use the device control (on/off) endpoints, use the PUT verb. For example, the following suspends collection of readings from the BME280:
+
+```bash
+curl -X PUT http://<pi>:8080/api/bme/off
 ```
