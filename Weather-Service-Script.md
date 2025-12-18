@@ -44,7 +44,7 @@ By default, readings are output to the LCD display at intervals (default 5s) in 
 
 The --no-lcd argument can be used to suppress output to the LCD.
 
-## Running Up The Service
+## Running The Service
 
 To run the service, first update the configuration per the "Application Settings" section, then open a terminal window, cd to the working copy of the project and run the following command:
 
