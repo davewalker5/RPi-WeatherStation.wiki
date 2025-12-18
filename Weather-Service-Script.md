@@ -7,7 +7,6 @@ Supported command line arguments are:
 | Argument | Default      | Description                        |
 | -------- | ------------ | ---------------------------------- |
 | --db     | ./weather.db | Path to the SQLite database        |
-| --no-lcd | -            | Suppress output to the LCD display |
 
 The following endpoints are supported:
 
@@ -30,7 +29,6 @@ _Notes:_
 1. The "off" and "on" endpoints only affect devices that were connected to the Pi when the weather station service was started. They don't support "hot-plugging" of devices after the service has started
 2. When a sensor is turned back on, it won't report a reading until the next sampling interval
 3. When the LCD is turned back on, it will only display a reading at the next display interval
-4. If --no-lcd is specified when starting the service, the LCD's "on" endpoint can't be used to subsequently switch it on without restarting the service
 
 ## LCD Display
 
