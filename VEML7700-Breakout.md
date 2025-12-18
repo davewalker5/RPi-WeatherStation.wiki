@@ -22,12 +22,13 @@ __Notes:__
 
 - Follow the instructions in the "Install I2C and SQLite" section
 - Complete the installation and wiring instructions, outlined above
-- Follow the instructions in the "Configuration Script" section to set the bus number and the BME280 address
 - Clone the RPi-WeatherStation repository:
 
 ```bash
 git clone git@github.com:davewalker5/RPi-WeatherStation.git
 ```
+
+- Update the configuration per the "Application Settings" section to set the bus number, the VEML7700 address and the channel
 
 ## Chip Detection Test
 
