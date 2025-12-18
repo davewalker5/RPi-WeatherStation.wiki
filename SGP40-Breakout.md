@@ -22,7 +22,6 @@ __Notes:__
 
 - Follow the instructions in the "Install I2C and SQLite" section
 - Complete the installation and wiring instructions, outlined above
-- Update the configuration per the "Application Settings" section to set the bus number, the SGP40 address and the channel
 - Install the sensiron VOC index globally:
 
 ```bash
@@ -36,6 +35,8 @@ sudo pip3 install sensirion-gas-index-algorithm
 ```bash
 git clone git@github.com:davewalker5/RPi-WeatherStation.git
 ```
+
+- Update the configuration per the "Application Settings" section to set the bus number, the SGP40 address and the channel
 
 ## Sensor Read Test
 
