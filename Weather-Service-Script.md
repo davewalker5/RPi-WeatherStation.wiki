@@ -44,15 +44,17 @@ By default, readings are output to the LCD display at intervals (default 5s) in 
 
 The --no-lcd argument can be used to suppress output to the LCD.
 
-## Example Output
+## Running Up The Service
 
-To run the service, first update the configuration per the instructions under "Configuration Script", then open a terminal window, cd to the working copy of the project and run the following command:
+To run the service, first update the configuration per the "Application Settings" section, then open a terminal window, cd to the working copy of the project and run the following command:
 
 ```bash
 ./scripts/run-weather-service.sh
 ```
 
 Using a machine with access to the network to which the Pi is connected, or from the Pi itself, run the following commands to test the service, amending the port to the one on which the service is listening and replacing &lt;pi&gt; to the host name or IP address for the Pi on the local network.
+
+## Data Retrieval Endpoints
 
 ### Health Check
 
@@ -102,10 +104,16 @@ Example output is:
 {"time_utc":"2025-12-06T11:07:37+00:00Z","sraw":29825,"voc_index":0,"voc_label":"Excellent","voc_rating":"*****"}
 ```
 
-### Device Control
+## Device Control Endpoints
 
 To use the device control (on/off) endpoints, use the PUT verb. For example, the following suspends collection of readings from the BME280:
 
 ```bash
 curl -X PUT http://<pi>:8080/api/bme/off
+```
+
+It should confirm the operation with output similar to the following:
+
+```
+{"status":"ok","time":"2025-12-18T10:56:22+00:00Z"}
 ```
