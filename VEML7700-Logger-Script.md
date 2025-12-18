@@ -12,7 +12,7 @@ Supported command line arguments are:
 
 ## Running the Script
 
-To run the script, first update the configuration per the instructions under "Configuration Script", then open a terminal window, cd to the working copy of the project and run the following command:
+To run the script, first update the configuration per the "Application Settings" section, then open a terminal window, cd to the working copy of the project and run the following command:
 
 ```bash
 ./scripts/run-veml-logger.sh
