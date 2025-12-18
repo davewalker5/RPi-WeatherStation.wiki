@@ -23,8 +23,16 @@ Each entry in the "devices" section contains the following device configuration 
 | address         | Hex string representing the I2C address for the device                                       |
 | channel         | MUX channel number, if the device is connected via a multiplexer (see below)                 |
 | use_write_quick | Use write_quick() (true) or read_byte() (false) method to check for the presence of a device |
+| initial_state   | Initial state for the device                                                                 |
 
 The names of the entries in the dictionary should be the supported device names, defined in the DeviceType enumeration.
+
+The initial state  should be set as follows:
+
+| Value | Description                                                                                     |
+| ----- | ----------------------------------------------------------------------------------------------- |
+| true  | Readings will be collected from the sensor or information sent to the LCD display on startup    |
+| false | The device will be configured but not used until the device control API is used to switch it on |
 
 ## Bus Number, Device Addresses and Channel Numbers
 
