@@ -25,14 +25,16 @@ sudo systemctl status weather.service
 ```
 ● weather.service - Raspberry Pi Weather Service
      Loaded: loaded (/etc/systemd/system/weather.service; enabled; vendor preset: enabled)
-     Active: active (running) since Tue 2025-12-16 21:42:58 GMT; 394ms ago
-   Main PID: 16842 (python3)
+     Active: active (running) since Thu 2025-12-18 12:31:44 GMT; 2s ago
+   Main PID: 8453 (python3)
       Tasks: 1 (limit: 876)
-        CPU: 142ms
+        CPU: 2.264s
      CGroup: /system.slice/weather.service
-             └─16842 /usr/bin/python3 -m main.weather-service --db /opt/weather/data/weather.db
+             └─8453 /usr/bin/python3 -m main.weather-service --db /opt/weather/data/weather.db
 
-Dec 16 21:42:58 weatherpi systemd[1]: Started Raspberry Pi Weather Service.
+Dec 18 12:31:44 weatherpi systemd[1]: Started Raspberry Pi Weather Service.
+Dec 18 12:31:46 weatherpi python3[8453]: WEATHER-SERVICE.PY
+Dec 18 12:31:46 weatherpi python3[8453]: db : /opt/weather/data/weather.db
 ```
 
 - The service logs to the systemd journal
@@ -48,7 +50,6 @@ journalctl -u weather.service -n 20 -e
 Dec 16 21:42:58 weatherpi systemd[1]: Started Raspberry Pi Weather Service.
 Dec 16 21:43:01 weatherpi python3[16842]: WEATHER-SERVICE.PY
 Dec 16 21:43:01 weatherpi python3[16842]: db : /opt/weather/data/weather.db
-Dec 16 21:43:01 weatherpi python3[16842]: no_lcd : False
 Dec 16 21:43:01 weatherpi python3[16842]: Starting the server on http://0.0.0.0:80
 ```
 
